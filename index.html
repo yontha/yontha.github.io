@@ -185,7 +185,7 @@
     font-size: 11px;
     color: var(--muted);
   }
-  .tile-links { display: flex; gap: 12px; }
+  .tile-links { display: flex; gap: 12px; margin-left: auto; }
   .tile-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
   .tile-links a:hover { border-bottom-color: var(--ink); }
   .dot { color: var(--accent); margin-right: 4px; }
@@ -315,21 +315,81 @@
         <span class="num">02</span>
         <h2>Projeler</h2>
       </div>
-      <div class="grid" id="repoGrid">
+      <div class="grid">
         <article class="tile">
           <span class="tnum"><span class="dot">●</span>HTML · Python</span>
           <h3>heybe</h3>
-          <p>Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek ekranda birleştiren sade, tek renk araştırma ve sözlük aracı.</p>
+          <p>Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek ekranda birleştiren minimal araştırma motoru.</p>
           <div class="tile-foot">
-            <span>sabit</span>
+            <span>araç</span>
             <span class="tile-links">
               <a href="https://yontha.is-a.dev/heybe/" target="_blank" rel="noopener">Canlı ↗</a>
               <a href="https://github.com/yontha/heybe" target="_blank" rel="noopener">GitHub ↗</a>
             </span>
           </div>
         </article>
+
+        <article class="tile">
+          <span class="tnum"><span class="dot">●</span>Shell</span>
+          <h3>ytdlp-tools</h3>
+          <p>yt-dlp ile video arama ve izleme araçları.</p>
+          <div class="tile-foot">
+            <span>araç</span>
+            <span class="tile-links">
+              <a href="https://github.com/yontha/ytdlp-tools" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+
+        <article class="tile">
+          <span class="tnum"><span class="dot">●</span>QML</span>
+          <h3>hypr-dot</h3>
+          <p>Hyprland ve masaüstü yapılandırma dosyalarım.</p>
+          <div class="tile-foot">
+            <span>dotfiles</span>
+            <span class="tile-links">
+              <a href="https://github.com/yontha/hypr-dot" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+
+        <article class="tile">
+          <span class="tnum"><span class="dot">●</span>Shell</span>
+          <h3>dotfiles</h3>
+          <p>Pencere yöneticileri ve uygulamalar için yapılandırma dosyaları ve eklentiler.</p>
+          <div class="tile-foot">
+            <span>dotfiles</span>
+            <span class="tile-links">
+              <a href="https://github.com/yontha/dotfiles" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+
+        <article class="tile">
+          <span class="tnum"><span class="dot">●</span>HTML</span>
+          <h3>rclone-sayfa</h3>
+          <p>HTML ile hazırlanmış açık kaynak proje.</p>
+          <div class="tile-foot">
+            <span>web</span>
+            <span class="tile-links">
+              <a href="https://github.com/yontha/rclone-sayfa" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+
+        <article class="tile">
+          <span class="tnum"><span class="dot">●</span>Python</span>
+          <h3>en-a</h3>
+          <p>Python ile hazırlanmış açık kaynak proje.</p>
+          <div class="tile-foot">
+            <span>betik</span>
+            <span class="tile-links">
+              <a href="https://github.com/yontha/en-a" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
       </div>
-      <p class="sec-note" id="repoStatus">GitHub'daki diğer projeler yükleniyor… <a href="https://github.com/yontha?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a></p>
+      <p class="sec-note"><a href="https://github.com/yontha?tab=repositories" target="_blank" rel="noopener">GitHub'daki tüm repolar ↗</a></p>
     </div>
   </section>
 
@@ -473,110 +533,6 @@
       try { localStorage.removeItem(KEY); } catch (e) {}
       st.textContent = 'temizlendi';
     });
-  })();
-
-  /* ---------- GitHub projeleri (canlı API + 10 dk önbellek) ---------- */
-  (function () {
-    var USER = 'yontha';
-    var CACHE_KEY = 'yontha-gh-repos-v1';
-    var CACHE_TTL = 10 * 60 * 1000;
-    var EXCLUDE = { 'yontha.github.io': true };
-    var PINNED_DESC = {
-      heybe: "Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek ekranda birleştiren sade, tek renk araştırma ve sözlük aracı."
-    };
-
-    var grid = document.getElementById('repoGrid');
-    var status = document.getElementById('repoStatus');
-
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-    function safeUrl(u) {
-      try {
-        var p = new URL(u);
-        return /^https?:$/.test(p.protocol) ? p.href : '';
-      } catch (e) {
-        return '';
-      }
-    }
-    function fmtDate(iso) {
-      try {
-        return new Intl.DateTimeFormat('tr-TR', { month: 'short', year: 'numeric' }).format(new Date(iso));
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function render(repos) {
-      var list = repos
-        .filter(function (r) { return !r.fork && !r.archived && !EXCLUDE[String(r.name).toLowerCase()]; })
-        .sort(function (a, b) {
-          var ah = String(a.name).toLowerCase() === 'heybe' ? 1 : 0;
-          var bh = String(b.name).toLowerCase() === 'heybe' ? 1 : 0;
-          if (ah !== bh) return bh - ah;
-          return new Date(b.pushed_at) - new Date(a.pushed_at);
-        });
-
-      if (!list.length) {
-        status.innerHTML = 'Gösterilecek açık repo bulunamadı · <a href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a>';
-        return;
-      }
-
-      grid.innerHTML = list.map(function (r) {
-        var key = String(r.name).toLowerCase();
-        var lang = r.language || (key === 'heybe' ? 'HTML · Python' : 'proje');
-        var desc = r.description || PINNED_DESC[key] || 'Açıklama eklenmemiş.';
-        var ghUrl = safeUrl(r.html_url);
-        var liveUrl = safeUrl(r.homepage) || (r.has_pages ? 'https://yontha.is-a.dev/' + encodeURIComponent(r.name) + '/' : '');
-        var meta = [];
-        if (r.stargazers_count > 0) meta.push('★ ' + r.stargazers_count);
-        var dt = fmtDate(r.pushed_at);
-        if (dt) meta.push(dt);
-
-        return '<article class="tile">' +
-          '<span class="tnum"><span class="dot">●</span>' + esc(lang) + '</span>' +
-          '<h3>' + esc(r.name) + '</h3>' +
-          '<p>' + esc(desc) + '</p>' +
-          '<div class="tile-foot">' +
-            '<span>' + esc(meta.join(' · ') || 'açık kaynak') + '</span>' +
-            '<span class="tile-links">' +
-              (liveUrl ? '<a href="' + esc(liveUrl) + '" target="_blank" rel="noopener">Canlı ↗</a>' : '') +
-              (ghUrl ? '<a href="' + esc(ghUrl) + '" target="_blank" rel="noopener">GitHub ↗</a>' : '') +
-            '</span>' +
-          '</div>' +
-        '</article>';
-      }).join('');
-
-      status.innerHTML = 'GitHub\'dan otomatik listeleniyor (' + list.length + ' repo) · <a href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a>';
-    }
-
-    function load() {
-      try {
-        var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-        if (cached && Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.data)) {
-          render(cached.data);
-          return;
-        }
-      } catch (e) {}
-
-      fetch('https://api.github.com/users/' + USER + '/repos?sort=pushed&per_page=100')
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.json();
-        })
-        .then(function (data) {
-          if (!Array.isArray(data)) throw new Error('format');
-          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
-          render(data);
-        })
-        .catch(function () {
-          status.innerHTML = 'GitHub API şu an yanıt vermedi · <a href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a>';
-        });
-    }
-
-    load();
   })();
 </script>
 
