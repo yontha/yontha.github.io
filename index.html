@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yontha — portföy</title>
+<title>yontha</title>
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/yontha/yontha.github.io/main/icon1.png">
 <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/yontha/yontha.github.io/main/icon1.png">
 <meta name="description" content="yontha — yazılım projeleri, kullandığım yazılımlar ve notlar">
@@ -12,35 +12,36 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #171717;
-    --panel: #232323;
-    --ink: #ededed;
-    --muted: #9a9a9a;
-    --line: #e6e6e6;
+    --bg: #141414;
+    --panel: #1c1c1c;
+    --ink: #eaeaea;
+    --muted: #8f8f8f;
+    --line: #2e2e2e;
     --accent: #7ddc6a;
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
-    --bg: #f4f4f1;
+    --bg: #f6f6f3;
     --panel: #ffffff;
-    --ink: #171717;
-    --muted: #6b6b6b;
-    --line: #171717;
+    --ink: #161616;
+    --muted: #6a6a6a;
+    --line: #d6d6d2;
     --accent: #2f8a1f;
     color-scheme: light;
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
-      --bg: #f4f4f1;
+      --bg: #f6f6f3;
       --panel: #ffffff;
-      --ink: #171717;
-      --muted: #6b6b6b;
-      --line: #171717;
+      --ink: #161616;
+      --muted: #6a6a6a;
+      --line: #d6d6d2;
       --accent: #2f8a1f;
       color-scheme: light;
     }
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; background: var(--bg); }
   body {
@@ -48,66 +49,69 @@
     background: var(--bg);
     color: var(--ink);
     font-weight: 300;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.65;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a:focus-visible, button:focus-visible, textarea:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
   .skip {
     position: absolute; left: -9999px; top: 8px;
     background: var(--ink); color: var(--bg); padding: 6px 10px; font-size: 12px; z-index: 10;
   }
   .skip:focus { left: 8px; }
-  .wrap { width: min(944px, calc(100% - 48px)); margin: 0 auto; }
+  .wrap { width: min(920px, calc(100% - 40px)); margin: 0 auto; }
 
   /* header */
-  header { border-bottom: 1px solid var(--line); margin-top: 24px; }
-  .bar { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 16px; }
-  .logo { font-weight: 500; font-size: 15px; letter-spacing: .02em; text-decoration: none; }
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 16px; }
+  .logo { font-weight: 400; font-size: 15px; letter-spacing: .04em; text-decoration: none; }
   .logo span { color: var(--accent); }
-  nav { display: flex; gap: 24px; font-size: 12px; flex-wrap: wrap; }
-  nav a { text-decoration: none; }
-  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  nav { display: flex; gap: 20px; font-size: 12px; flex-wrap: wrap; color: var(--muted); }
+  nav a { text-decoration: none; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
 
   /* hero */
   .hero {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 32px;
-    align-items: center;
-    padding: 56px 0 44px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    align-items: start;
+    padding: 60px 0 48px;
   }
-  .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
-  h1 { font-weight: 300; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 28px; }
+  .eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  h1 { font-weight: 300; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spacing: -.015em; margin-bottom: 20px; }
   .lead { color: var(--muted); font-size: 13px; max-width: 440px; margin-bottom: 24px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
+    gap: 8px;
+    padding: 8px 14px;
     border: 1px solid var(--line);
     font-size: 12px;
     text-decoration: none;
     color: var(--ink);
     background: transparent;
-    transition: background .15s, color .15s;
+    transition: border-color .15s, background .15s, color .15s;
   }
-  .btn:hover { background: var(--ink); color: var(--bg); }
-  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn:hover { border-color: var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn.solid:hover { background: transparent; color: var(--ink); }
-  .meta { margin-top: 16px; font-size: 12px; color: var(--muted); }
-  .meta a { text-underline-offset: 3px; }
+  .meta { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .meta a { color: var(--ink); text-underline-offset: 3px; }
 
   /* not alanı */
-  .notepad { width: 100%; }
-  .notepad label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .notepad label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
   .notepad textarea {
     width: 100%;
-    min-height: 260px;
+    min-height: 210px;
     resize: vertical;
-    background: transparent;
+    background: var(--panel);
     color: var(--ink);
     border: 1px solid var(--line);
     padding: 12px;
@@ -115,70 +119,89 @@
     font-size: 13px;
     line-height: 1.6;
   }
-  .notepad textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .notepad textarea:focus { border-color: var(--ink); }
   .notepad-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
   }
   .notepad button {
     background: transparent;
     border: 1px solid var(--line);
-    color: var(--ink);
+    color: var(--muted);
     font: inherit;
-    font-size: 12px;
-    padding: 4px 10px;
+    font-size: 11px;
+    padding: 3px 9px;
     cursor: pointer;
+    transition: border-color .15s, color .15s;
   }
-  .notepad button:hover { background: var(--ink); color: var(--bg); }
+  .notepad button:hover { border-color: var(--ink); color: var(--ink); }
 
   /* sections */
-  section { border-top: 1px solid var(--line); padding: 44px 0; scroll-margin-top: 16px; }
-  .sec-head { display: grid; grid-template-columns: 90px 1fr; gap: 24px; margin-bottom: 24px; }
-  .num { font-size: 12px; color: var(--muted); letter-spacing: .1em; padding-top: 8px; }
-  h2 { font-weight: 300; font-size: 22px; letter-spacing: -.005em; }
-  .split { display: grid; grid-template-columns: 90px 1fr; gap: 24px; }
-  .split p { color: var(--muted); max-width: 560px; }
-  .split p + p { margin-top: 16px; }
-  .skills { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .skills span { border: 1px solid var(--line); padding: 3px 8px; font-size: 12px; }
+  section { border-top: 1px solid var(--line); padding: 48px 0; scroll-margin-top: 16px; }
+  .sec-head { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline; margin-bottom: 24px; }
+  .num { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+  h2 { font-weight: 400; font-size: 19px; letter-spacing: -.005em; }
+  .sec-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .sec-note a { color: var(--ink); text-underline-offset: 3px; }
+  .split { display: grid; grid-template-columns: 72px 1fr; gap: 16px; }
+  .split p { color: var(--muted); max-width: 580px; font-size: 13px; }
+  .split p + p { margin-top: 12px; }
+  .skills { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills span { border: 1px solid var(--line); padding: 3px 9px; font-size: 11px; color: var(--muted); }
 
-  /* grid cards */
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+  /* cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
   .tile {
-    padding: 22px 20px 20px;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: transparent;
     display: flex;
     flex-direction: column;
-    min-height: 150px;
-    transition: background .15s;
+    transition: border-color .15s, background .15s;
   }
-  .tile:nth-child(3n) { border-right: none; }
-  .tile:nth-last-child(-n+3) { border-bottom: none; }
-  .tile:hover { background: var(--panel); }
-  .tile .tnum { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
-  .tile h3 { font-weight: 400; font-size: 16px; margin: 14px 0 8px; }
-  .tile p { color: var(--muted); font-size: 12px; flex: 1; }
-  .tile .tag { margin-top: 12px; font-size: 11px; color: var(--muted); }
-
-  .empty { padding: 28px 20px; color: var(--muted); font-size: 13px; border: 1px dashed var(--muted); }
+  .tile:hover { border-color: var(--muted); background: var(--panel); }
+  .tile .tnum { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tile h3 { font-weight: 400; font-size: 15px; margin: 10px 0 6px; word-break: break-word; }
+  .tile h3 + p + h3 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .tile p { color: var(--muted); font-size: 12px; flex: 1; line-height: 1.6; }
+  .tile-foot {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .tile-links { display: flex; gap: 12px; }
+  .tile-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+  .tile-links a:hover { border-bottom-color: var(--ink); }
+  .dot { color: var(--accent); margin-right: 4px; }
 
   /* contact */
   .terminal {
     border: 1px solid var(--line);
-    padding: 20px 22px;
+    background: var(--panel);
+    padding: 16px 18px;
     font-size: 12px;
     overflow-x: auto;
     white-space: pre;
     color: var(--muted);
   }
   .terminal .p { color: var(--accent); }
-  .terminal a { color: var(--ink); }
+  .terminal a { color: var(--ink); text-underline-offset: 3px; }
 
   footer {
     border-top: 1px solid var(--line);
@@ -187,43 +210,38 @@
     color: var(--muted);
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
   }
-  footer a { color: var(--ink); text-underline-offset: 3px; }
+  footer a { color: var(--ink); text-underline-offset: 3px; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .footer-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .theme-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: transparent;
     color: var(--ink);
     border: 1px solid var(--line);
-    padding: 6px 12px;
+    padding: 5px 10px;
     font: inherit;
-    font-size: 12px;
+    font-size: 11px;
     cursor: pointer;
+    transition: border-color .15s;
   }
-  .theme-toggle:hover { background: var(--ink); color: var(--bg); }
+  .theme-toggle:hover { border-color: var(--ink); }
 
   /* responsive */
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding: 40px 0 32px; }
-    .grid3 { grid-template-columns: 1fr 1fr; }
-    .tile:nth-child(3n) { border-right: 1px solid var(--line); }
-    .tile:nth-child(2n) { border-right: none; }
-    .tile:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
-    .tile:nth-last-child(-n+2) { border-bottom: none; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 44px 0 36px; gap: 28px; }
   }
   @media (max-width: 560px) {
-    .bar { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; }
+    .bar { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
     nav { gap: 14px; }
-    .sec-head, .split { grid-template-columns: 1fr; gap: 12px; }
-    .num { padding-top: 0; }
+    .sec-head, .split { grid-template-columns: 1fr; gap: 8px; }
     section { padding: 36px 0; }
-    h2 { font-size: 20px; }
-    .grid3 { grid-template-columns: 1fr; }
-    .tile { border-right: none !important; border-bottom: 1px solid var(--line) !important; }
-    .tile:last-child { border-bottom: none !important; }
+    h2 { font-size: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -239,8 +257,8 @@
     <a class="logo" href="#top">yontha<span>.</span></a>
     <nav>
       <a href="#hakkimda">hakkımda</a>
-      <a href="#yazilimlar">yazılımlar</a>
       <a href="#projeler">projeler</a>
+      <a href="#yazilimlar">yazılımlar</a>
       <a href="#iletisim">iletişim</a>
       <a href="https://github.com/yontha" target="_blank" rel="noopener">github</a>
     </nav>
@@ -260,14 +278,12 @@
       <p class="meta">Sen mi yoksa davan mı yüreksiz? <a href="#iletisim">iletişime geç</a>.</p>
     </div>
 
-    <div class="hero-note">
-      <div class="notepad">
-        <label for="note">buraya bir şey yaz. tarayıcıdan çıkıp girsen de kalır.</label>
-        <textarea id="note" maxlength="2000" placeholder="bir şey yaz…"></textarea>
-        <div class="notepad-foot">
-          <span id="noteStatus">hazır</span>
-          <button type="button" id="noteClear">temizle</button>
-        </div>
+    <div class="notepad">
+      <label for="note">buraya bir şey yaz. tarayıcıdan çıkıp girsen de kalır.</label>
+      <textarea id="note" maxlength="2000" placeholder="bir şey yaz…"></textarea>
+      <div class="notepad-foot">
+        <span id="noteStatus">hazır</span>
+        <button type="button" id="noteClear">temizle</button>
       </div>
     </div>
   </div>
@@ -293,58 +309,72 @@
     </div>
   </section>
 
-  <section id="yazilimlar">
+  <section id="projeler">
     <div class="wrap">
       <div class="sec-head">
         <span class="num">02</span>
+        <h2>Projeler</h2>
+      </div>
+      <div class="grid" id="repoGrid">
+        <article class="tile">
+          <span class="tnum"><span class="dot">●</span>HTML · Python</span>
+          <h3>heybe</h3>
+          <p>Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek ekranda birleştiren sade, tek renk araştırma ve sözlük aracı.</p>
+          <div class="tile-foot">
+            <span>sabit</span>
+            <span class="tile-links">
+              <a href="https://yontha.is-a.dev/heybe/" target="_blank" rel="noopener">Canlı ↗</a>
+              <a href="https://github.com/yontha/heybe" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+      </div>
+      <p class="sec-note" id="repoStatus">GitHub'daki diğer projeler yükleniyor… <a href="https://github.com/yontha?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a></p>
+    </div>
+  </section>
+
+  <section id="yazilimlar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
         <h2>Severek kullandığım yazılımlar</h2>
       </div>
-      <div class="grid3">
+      <div class="grid">
         <div class="tile">
-          <span class="tnum">KATEGORİ · İŞLETİM SİSTEMİ</span>
+          <span class="tnum">İşletim Sistemi</span>
           <h3>Linux</h3>
-          <p>Linux'tur. Bilgisayarım windows ve türevlerinde sürücü sorunu çıkıyor ve çöküyor. Linux zaten her halikarda harika bence. Arch linux ve Debian en çok kullandığım dağıtımlardır, aralarında gidip geliyorum biri bozulunca diğerine.</p>
+          <p>Bilgisayarım Windows ve türevlerinde sürücü sorunu çıkarıp çöküyor; Linux zaten her halükarda harika. Arch Linux ve Debian en çok kullandığım dağıtımlar, biri bozulunca diğerine geçiyorum.</p>
         </div>
         <div class="tile">
-          <span class="tnum">KATEGORİ · SÜRÜM KONTROLÜ</span>
+          <span class="tnum">Sürüm Kontrolü</span>
           <h3>Git</h3>
           <p>Değişiklikleri takip etmek ve denemelerimi güvenle geri almak için vazgeçilmez.</p>
         </div>
         <div class="tile">
-          <span class="tnum">KATEGORİ · EDİTÖR</span>
-          <h3>VS Codium</h3>
-          <p>Normal VS Code'den çok daha hafif, telemetrilerden arındırılmış bir vs code nin açık kaynak hali. Severek kullanıyorum.</p>
+          <span class="tnum">Editör</span>
+          <h3>VSCodium</h3>
+          <p>Normal VS Code'dan daha hafif, telemetrilerden arındırılmış açık kaynak sürüm. Severek kullanıyorum.</p>
           <h3>Lite XL</h3>
-          <p>Hızlı not almak için, genel editör olarak yıllardan beri kullandığım editör. Gerçekten fevklade.</p>
+          <p>Hızlı not almak ve genel düzenleme için yıllardır kullandığım editör. Gerçekten fevkalade.</p>
         </div>
         <div class="tile">
-          <span class="tnum">KATEGORİ · PROGRAMLAMA</span>
+          <span class="tnum">Programlama</span>
           <h3>Python</h3>
           <p>Küçük otomasyonlardan veri işlerine kadar hızlıca fikir denemek için ideal.</p>
         </div>
         <div class="tile">
-          <span class="tnum">KATEGORİ · TERMİNAL</span>
+          <span class="tnum">Terminal</span>
           <h3>Bash</h3>
-          <p>Zaten her komuta aşina, hep varsayılan gelen yıllardır olan bir kabuk.</p>
+          <p>Her komutuna aşina olduğum, yıllardır varsayılan gelen kabuk.</p>
           <h3>Alacritty</h3>
-          <p>Harika bir terminal, nedense diğer terminallere alışamadım ve hep bunu kullanıyorum. İçinde pencereler açmak için ise tmux aracını kullanıyorum.</p>
+          <p>Diğer terminallere alışamadım, hep bunu kullanıyorum. İçinde pencereleri yönetmek için tmux kullanıyorum.</p>
         </div>
         <div class="tile">
-          <span class="tnum">KATEGORİ · NOT ALMA</span>
+          <span class="tnum">Not Alma</span>
           <h3>Markdown</h3>
           <p>Notlarım, README dosyalarım ve kısa dokümanlarım hep bu biçimde.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="projeler">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num">03</span>
-        <h2>Projeler</h2>
-      </div>
-      <div class="empty">Projeler yakında eklenecek.</div>
     </div>
   </section>
 
@@ -364,9 +394,8 @@
 
 <footer class="wrap">
   <span>yontha · <a href="#top">başa dön</a></span>
-  <span>
-    <a href="https://github.com/yontha" target="_blank" rel="noopener">github</a> · <a href="#hakkimda">hakkımda</a>
-    &nbsp;
+  <span class="footer-right">
+    <span><a href="https://github.com/yontha" target="_blank" rel="noopener">github</a> · <a href="#projeler">projeler</a></span>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="temayı değiştir">
       <span id="themeIcon" aria-hidden="true">☾</span>
       <span id="themeLabel">karanlık</span>
@@ -408,7 +437,6 @@
     render();
   })();
 
-
   /* ---------- not alanı (tarayıcıda saklanır) ---------- */
   (function () {
     var KEY = 'yontha-portfolio-notes';
@@ -445,6 +473,110 @@
       try { localStorage.removeItem(KEY); } catch (e) {}
       st.textContent = 'temizlendi';
     });
+  })();
+
+  /* ---------- GitHub projeleri (canlı API + 10 dk önbellek) ---------- */
+  (function () {
+    var USER = 'yontha';
+    var CACHE_KEY = 'yontha-gh-repos-v1';
+    var CACHE_TTL = 10 * 60 * 1000;
+    var EXCLUDE = { 'yontha.github.io': true };
+    var PINNED_DESC = {
+      heybe: "Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek ekranda birleştiren sade, tek renk araştırma ve sözlük aracı."
+    };
+
+    var grid = document.getElementById('repoGrid');
+    var status = document.getElementById('repoStatus');
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function safeUrl(u) {
+      try {
+        var p = new URL(u);
+        return /^https?:$/.test(p.protocol) ? p.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+    function fmtDate(iso) {
+      try {
+        return new Intl.DateTimeFormat('tr-TR', { month: 'short', year: 'numeric' }).format(new Date(iso));
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function render(repos) {
+      var list = repos
+        .filter(function (r) { return !r.fork && !r.archived && !EXCLUDE[String(r.name).toLowerCase()]; })
+        .sort(function (a, b) {
+          var ah = String(a.name).toLowerCase() === 'heybe' ? 1 : 0;
+          var bh = String(b.name).toLowerCase() === 'heybe' ? 1 : 0;
+          if (ah !== bh) return bh - ah;
+          return new Date(b.pushed_at) - new Date(a.pushed_at);
+        });
+
+      if (!list.length) {
+        status.innerHTML = 'Gösterilecek açık repo bulunamadı · <a href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function (r) {
+        var key = String(r.name).toLowerCase();
+        var lang = r.language || (key === 'heybe' ? 'HTML · Python' : 'proje');
+        var desc = r.description || PINNED_DESC[key] || 'Açıklama eklenmemiş.';
+        var ghUrl = safeUrl(r.html_url);
+        var liveUrl = safeUrl(r.homepage) || (r.has_pages ? 'https://yontha.is-a.dev/' + encodeURIComponent(r.name) + '/' : '');
+        var meta = [];
+        if (r.stargazers_count > 0) meta.push('★ ' + r.stargazers_count);
+        var dt = fmtDate(r.pushed_at);
+        if (dt) meta.push(dt);
+
+        return '<article class="tile">' +
+          '<span class="tnum"><span class="dot">●</span>' + esc(lang) + '</span>' +
+          '<h3>' + esc(r.name) + '</h3>' +
+          '<p>' + esc(desc) + '</p>' +
+          '<div class="tile-foot">' +
+            '<span>' + esc(meta.join(' · ') || 'açık kaynak') + '</span>' +
+            '<span class="tile-links">' +
+              (liveUrl ? '<a href="' + esc(liveUrl) + '" target="_blank" rel="noopener">Canlı ↗</a>' : '') +
+              (ghUrl ? '<a href="' + esc(ghUrl) + '" target="_blank" rel="noopener">GitHub ↗</a>' : '') +
+            '</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      status.innerHTML = 'GitHub\'dan otomatik listeleniyor (' + list.length + ' repo) · <a href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a>';
+    }
+
+    function load() {
+      try {
+        var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.data)) {
+          render(cached.data);
+          return;
+        }
+      } catch (e) {}
+
+      fetch('https://api.github.com/users/' + USER + '/repos?sort=pushed&per_page=100')
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data)) throw new Error('format');
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
+          render(data);
+        })
+        .catch(function () {
+          status.innerHTML = 'GitHub API şu an yanıt vermedi · <a href="https://github.com/' + USER + '?tab=repositories" target="_blank" rel="noopener">tüm repolar ↗</a>';
+        });
+    }
+
+    load();
   })();
 </script>
 
