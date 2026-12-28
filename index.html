@@ -1503,14 +1503,12 @@
       /* Desk Tabs */
       var tabs = Array.prototype.slice.call(document.querySelectorAll(".desk-tab"));
       var panels = Array.prototype.slice.call(document.querySelectorAll(".desk-panel"));
-      var deskStatus = document.getElementById("deskStatus");
 
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
           var targetId = tab.getAttribute("aria-controls");
           tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
           panels.forEach(function (p) { p.hidden = p.id !== targetId; });
-          deskStatus.textContent = targetId === "panel-sys" ? "arch · tty" : "yerel kayıt";
         });
       });
 
@@ -1527,7 +1525,7 @@
 
       function updateNoteMeta(statusText) {
         noteCount.textContent = noteInput.value.length + " / 2000";
-        if (statusText) deskStatus.textContent = statusText;
+
       }
 
       updateNoteMeta(noteInput.value ? "kaydedildi" : "hazır");
