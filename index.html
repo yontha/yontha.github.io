@@ -1,505 +1,1645 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yontha</title>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/yontha/yontha.github.io/main/icon1.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/yontha/yontha.github.io/main/icon1.png">
-<meta name="description" content="yontha — yazılım projeleri, kullandığım yazılımlar ve notlar">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #141414;
-    --panel: #1c1c1c;
-    --ink: #eaeaea;
-    --muted: #8f8f8f;
-    --line: #2e2e2e;
-    --accent: #7ddc6a;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color-scheme: dark;
-  }
-  :root[data-theme="light"] {
-    --bg: #f6f6f3;
-    --panel: #ffffff;
-    --ink: #161616;
-    --muted: #6a6a6a;
-    --line: #d6d6d2;
-    --accent: #2f8a1f;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f6f6f3;
-      --panel: #ffffff;
-      --ink: #161616;
-      --muted: #6a6a6a;
-      --line: #d6d6d2;
-      --accent: #2f8a1f;
-      color-scheme: light;
-    }
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yontha — sadece lazım olan.</title>
+  <meta name="description" content="yontha — küçük araçlar, açık kaynak deneyler, kullandığım yazılımlar ve notlar." />
+  <meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="yontha — sadece lazım olan." />
+  <meta property="og:description" content="Küçük araçlar, açık kaynak deneyler, kullandığım yazılımlar ve notlar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yontha.is-a.dev/" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/yontha/yontha.github.io/main/icon1.png" />
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--bg); }
-  body {
-    font-family: var(--mono);
-    background: var(--bg);
-    color: var(--ink);
-    font-weight: 300;
-    font-size: 14px;
-    line-height: 1.65;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible, textarea:focus-visible {
-    outline: 1px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .skip {
-    position: absolute; left: -9999px; top: 8px;
-    background: var(--ink); color: var(--bg); padding: 6px 10px; font-size: 12px; z-index: 10;
-  }
-  .skip:focus { left: 8px; }
-  .wrap { width: min(920px, calc(100% - 40px)); margin: 0 auto; }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
-  /* header */
-  header { border-bottom: 1px solid var(--line); }
-  .bar { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 16px; }
-  .logo { font-weight: 400; font-size: 15px; letter-spacing: .04em; text-decoration: none; }
-  .logo span { color: var(--accent); }
-  nav { display: flex; gap: 20px; font-size: 12px; flex-wrap: wrap; color: var(--muted); }
-  nav a { text-decoration: none; transition: color .15s; }
-  nav a:hover { color: var(--ink); }
-
-  /* hero */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 36px;
-    align-items: start;
-    padding: 60px 0 48px;
-  }
-  .eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
-  h1 { font-weight: 300; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spacing: -.015em; margin-bottom: 20px; }
-  .lead { color: var(--muted); font-size: 13px; max-width: 440px; margin-bottom: 24px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    font-size: 12px;
-    text-decoration: none;
-    color: var(--ink);
-    background: transparent;
-    transition: border-color .15s, background .15s, color .15s;
-  }
-  .btn:hover { border-color: var(--ink); }
-  .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn.solid:hover { background: transparent; color: var(--ink); }
-  .meta { margin-top: 18px; font-size: 12px; color: var(--muted); }
-  .meta a { color: var(--ink); text-underline-offset: 3px; }
-
-  /* not alanı */
-  .notepad label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-  .notepad textarea {
-    width: 100%;
-    min-height: 210px;
-    resize: vertical;
-    background: var(--panel);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 12px;
-    font: inherit;
-    font-size: 13px;
-    line-height: 1.6;
-  }
-  .notepad textarea:focus { border-color: var(--ink); }
-  .notepad-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 8px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .notepad button {
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font: inherit;
-    font-size: 11px;
-    padding: 3px 9px;
-    cursor: pointer;
-    transition: border-color .15s, color .15s;
-  }
-  .notepad button:hover { border-color: var(--ink); color: var(--ink); }
-
-  /* sections */
-  section { border-top: 1px solid var(--line); padding: 48px 0; scroll-margin-top: 16px; }
-  .sec-head { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline; margin-bottom: 24px; }
-  .num { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
-  h2 { font-weight: 400; font-size: 19px; letter-spacing: -.005em; }
-  .sec-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
-  .sec-note a { color: var(--ink); text-underline-offset: 3px; }
-  .split { display: grid; grid-template-columns: 72px 1fr; gap: 16px; }
-  .split p { color: var(--muted); max-width: 580px; font-size: 13px; }
-  .split p + p { margin-top: 12px; }
-  .skills { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .skills span { border: 1px solid var(--line); padding: 3px 9px; font-size: 11px; color: var(--muted); }
-
-  /* cards */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 12px;
-  }
-  .tile {
-    padding: 18px;
-    border: 1px solid var(--line);
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    transition: border-color .15s, background .15s;
-  }
-  .tile:hover { border-color: var(--muted); background: var(--panel); }
-  .tile .tnum { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .tile h3 { font-weight: 400; font-size: 15px; margin: 10px 0 6px; word-break: break-word; }
-  .tile h3 + p + h3 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .tile p { color: var(--muted); font-size: 12px; flex: 1; line-height: 1.6; }
-  .tile-foot {
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .tile-links { display: flex; gap: 12px; margin-left: auto; }
-  .tile-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
-  .tile-links a:hover { border-bottom-color: var(--ink); }
-  .dot { color: var(--accent); margin-right: 4px; }
-
-  /* contact */
-  .terminal {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    padding: 16px 18px;
-    font-size: 12px;
-    overflow-x: auto;
-    white-space: pre;
-    color: var(--muted);
-  }
-  .terminal .p { color: var(--accent); }
-  .terminal a { color: var(--ink); text-underline-offset: 3px; }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 20px 0 32px;
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  footer a { color: var(--ink); text-underline-offset: 3px; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  .footer-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 5px 10px;
-    font: inherit;
-    font-size: 11px;
-    cursor: pointer;
-    transition: border-color .15s;
-  }
-  .theme-toggle:hover { border-color: var(--ink); }
-
-  /* responsive */
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; padding: 44px 0 36px; gap: 28px; }
-  }
-  @media (max-width: 560px) {
-    .bar { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
-    nav { gap: 14px; }
-    .sec-head, .split { grid-template-columns: 1fr; gap: 8px; }
-    section { padding: 36px 0; }
-    h2 { font-size: 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-</style>
-</head>
-<body>
-
-<a class="skip" href="#main">içeriğe geç</a>
-
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#top">yontha<span>.</span></a>
-    <nav>
-      <a href="#hakkimda">hakkımda</a>
-      <a href="#projeler">projeler</a>
-      <a href="#yazilimlar">yazılımlar</a>
-      <a href="#iletisim">iletişim</a>
-      <a href="https://github.com/yontha" target="_blank" rel="noopener">github</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap hero" id="top">
-    <div>
-      <h1>Sadece<br>lazım olan.</h1>
-      <p class="lead">Merhaba, ben yontha. Küçük araçlar, açık kaynak denemeler ve işe yarayan kişisel projeler geliştiriyorum. Hepsi GitHub'da.</p>
-      <div class="buttons">
-        <a class="btn solid" href="#projeler">projeleri gör <span aria-hidden="true">→</span></a>
-        <a class="btn" href="https://github.com/yontha" target="_blank" rel="noopener">github.com/yontha</a>
-      </div>
-      <p class="meta">Benim ile iletişime geç: <a href="#iletisim">mail</a>.</p>
-    </div>
-
-    <div class="notepad">
-      <label for="note">buraya bir şey yaz. tarayıcıdan çıkıp girsen de kalır.</label>
-      <textarea id="note" maxlength="2000" placeholder="bir şey yaz…"></textarea>
-      <div class="notepad-foot">
-        <button type="button" id="noteClear">temizle</button>
-      </div>
-    </div>
-  </div>
-
-  <section id="hakkimda">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num">01</span>
-        <h2>Hakkımda</h2>
-      </div>
-      <div class="split">
-        <span></span>
-        <div>
-          <p>Basit, anlaşılır ve uzun ömürlü yazılımlara inanıyorum. Önce sorunu anlamaya, sonra en küçük çözümü yazmaya çalışırım.</p>
-          <p>Boş zamanlarımda kendime vakit ayırır, kitap okur ve yeni yerler görmeyi severim. Genellikle kurduğum dağıtımı bozmakla geçer zamanım.</p>
-          <div class="skills">
-            <span>Temel seviyede Git</span>
-            <span>Temel seviyede Python</span>
-            <span>Orta-Uzman Linux deneyimi</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projeler">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num">02</span>
-        <h2>Projeler</h2>
-      </div>
-      <div class="grid">
-        <article class="tile">
-          <span class="tnum"><span class="dot">●</span>HTML · Python</span>
-          <h3>heybe</h3>
-          <p>Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek ekranda birleştiren minimal araştırma motoru.</p>
-          <div class="tile-foot">
-            <span>araç</span>
-            <span class="tile-links">
-              <a href="https://yontha.is-a.dev/heybe/" target="_blank" rel="noopener">Canlı ↗</a>
-              <a href="https://github.com/yontha/heybe" target="_blank" rel="noopener">GitHub ↗</a>
-            </span>
-          </div>
-        </article>
-
-
-        <article class="tile">
-          <span class="tnum"><span class="dot">●</span>QML</span>
-          <h3>hypr-dot</h3>
-          <p>Hyprland ve masaüstü yapılandırma dosyalarım.</p>
-          <div class="tile-foot">
-            <span>dotfiles</span>
-            <span class="tile-links">
-              <a href="https://github.com/yontha/hypr-dot" target="_blank" rel="noopener">GitHub ↗</a>
-            </span>
-          </div>
-        </article>
-
-
-        <article class="tile">
-          <span class="tnum"><span class="dot">●</span>HTML</span>
-          <h3>rclone-sayfa</h3>
-          <p>HTML ile hazırlanmış açık kaynak proje.</p>
-          <div class="tile-foot">
-            <span>web</span>
-            <span class="tile-links">
-              <a href="https://github.com/yontha/rclone-sayfa" target="_blank" rel="noopener">GitHub ↗</a>
-            </span>
-          </div>
-        </article>
-
-      </div>
-      <p class="sec-note"><a href="https://github.com/yontha?tab=repositories" target="_blank" rel="noopener">GitHub'daki tüm repolar ↗</a></p>
-    </div>
-  </section>
-
-  <section id="yazilimlar">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num">03</span>
-        <h2>Severek kullandığım yazılımlar</h2>
-      </div>
-      <div class="grid">
-        <div class="tile">
-          <span class="tnum">İşletim Sistemi</span>
-          <h3>Linux</h3>
-          <p>Bilgisayarım Windows ve türevlerinde sürücü sorunu çıkarıp çöküyor; Linux zaten her halükarda harika. Arch Linux ve Debian en çok kullandığım dağıtımlar, biri bozulunca diğerine geçiyorum.</p>
-        </div>
-        <div class="tile">
-          <span class="tnum">Sürüm Kontrolü</span>
-          <h3>Git</h3>
-          <p>Değişiklikleri takip etmek ve denemelerimi güvenle geri almak için vazgeçilmez.</p>
-        </div>
-        <div class="tile">
-          <span class="tnum">Editör</span>
-          <h3>VSCodium</h3>
-          <p>Normal VS Code'dan daha hafif, telemetrilerden arındırılmış açık kaynak sürüm. Severek kullanıyorum.</p>
-          <h3>Lite XL</h3>
-          <p>Hızlı not almak ve genel düzenleme için yıllardır kullandığım editör. Gerçekten fevkalade.</p>
-        </div>
-        <div class="tile">
-          <span class="tnum">Programlama</span>
-          <h3>Python</h3>
-          <p>Küçük otomasyonlardan veri işlerine kadar hızlıca fikir denemek için ideal.</p>
-        </div>
-        <div class="tile">
-          <span class="tnum">Terminal</span>
-          <h3>Bash</h3>
-          <p>Her komutuna aşina olduğum, yıllardır varsayılan gelen kabuk.</p>
-          <h3>Alacritty</h3>
-          <p>Diğer terminallere alışamadım, hep bunu kullanıyorum. İçinde pencereleri yönetmek için tmux kullanıyorum.</p>
-        </div>
-        <div class="tile">
-          <span class="tnum">Not Alma</span>
-          <h3>Markdown</h3>
-          <p>Notlarım, README dosyalarım ve kısa dokümanlarım hep bu biçimde.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="iletisim">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num">04</span>
-        <h2>İletişim</h2>
-      </div>
-      <div class="split">
-        <span></span>
-        <div class="terminal"><span class="p">$</span> mail <a href="mailto:iletisim.underage071@passinbox.com">iletisim.underage071@passinbox.com</a></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <span>yontha · <a href="#top">başa dön</a></span>
-  <span class="footer-right">
-    <span><a href="https://github.com/yontha" target="_blank" rel="noopener">github</a> · <a href="#projeler">projeler</a></span>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="temayı değiştir">
-      <span id="themeIcon" aria-hidden="true">☾</span>
-      <span id="themeLabel">karanlık</span>
-    </button>
-  </span>
-</footer>
-
-<script>
-  /* ---------- tema ---------- */
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-    var icon = document.getElementById('themeIcon');
-    var label = document.getElementById('themeLabel');
-    var mql = window.matchMedia('(prefers-color-scheme: light)');
-
-    function isLight() {
-      var forced = root.getAttribute('data-theme');
-      if (forced) return forced === 'light';
-      return mql.matches;
-    }
-    function render() {
-      var light = isLight();
-      icon.textContent = light ? '☀' : '☾';
-      label.textContent = light ? 'açık' : 'karanlık';
-      btn.setAttribute('aria-pressed', String(light));
-    }
-    btn.addEventListener('click', function () {
-      var next = isLight() ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      render();
-    });
-    try {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-    } catch (e) {}
-    mql.addEventListener('change', render);
-    render();
-  })();
-
-  /* ---------- not alanı (tarayıcıda saklanır) ---------- */
-  (function () {
-    var KEY = 'yontha-portfolio-notes';
-    var ta = document.getElementById('note');
-    var st = document.getElementById('noteStatus');
-    var clr = document.getElementById('noteClear');
-    var timer = null;
-
-    try {
-      ta.value = localStorage.getItem(KEY) || '';
-    } catch (e) {
-      st.textContent = 'bu tarayıcıda kayıt kapalı';
-    }
-
-    function save() {
+  <script>
+    (function () {
       try {
-        localStorage.setItem(KEY, ta.value);
-        st.textContent = 'kaydedildi';
+        var saved = localStorage.getItem("yontha-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {
-        st.textContent = 'kaydedilemedi';
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #f2efe8;
+      --bg-elev: #faf8f3;
+      --bg-subtle: #e8e3d9;
+      --ink: #1a1917;
+      --ink-soft: #43403a;
+      --muted: #6f6a61;
+      --line: #d4cec2;
+      --line-strong: #b6afa1;
+      --accent: #245b3c;
+      --accent-soft: #dce8e0;
+      --accent-ink: #f6faf7;
+      --shadow-card: 0 1px 0 rgba(26, 25, 23, 0.04), 0 14px 34px -22px rgba(26, 25, 23, 0.16);
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --container: min(1100px, calc(100% - 48px));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #151412;
+      --bg-elev: #1d1b18;
+      --bg-subtle: #25221e;
+      --ink: #ede9e0;
+      --ink-soft: #c9c3b6;
+      --muted: #969083;
+      --line: #2f2c27;
+      --line-strong: #46423a;
+      --accent: #6ab989;
+      --accent-soft: #1f3226;
+      --accent-ink: #0f1a13;
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -24px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+      position: relative;
+      overflow-x: clip;
+    }
+
+    /* Subtle organic paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    :root[data-theme="dark"] body::before {
+      opacity: 0.045;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -60px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      border-radius: var(--radius);
+      transition: top 0.2s var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    /* Scroll progress hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.18s var(--ease);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.22s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(52px, 8vw, 96px) 0 clamp(48px, 6vw, 76px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.85rem, 6.2vw, 4.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      margin: 0 0 30px;
+      max-width: 52ch;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hero-meta a {
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+      transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .hero-meta a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Interactive Desk Card (Not Defteri + Sistem) */
+    .desk {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .desk-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-subtle);
+      padding: 0 12px;
+      min-height: 44px;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .desk-tab {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 12px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.18s var(--ease);
+    }
+
+    .desk-tab:hover {
+      color: var(--ink);
+    }
+
+    .desk-tab[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .desk-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .desk-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .desk-panel {
+      padding: 18px;
+    }
+
+    .desk-panel[hidden] {
+      display: none;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 196px;
+      resize: none;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .note-area::placeholder {
+      color: var(--muted);
+    }
+
+    .desk-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+
+    .mini-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .spec-list {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+      align-items: baseline;
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .spec-row dt {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .spec-prompt {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(52px, 7vw, 84px) 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 76px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .section-head {
+      position: sticky;
+      top: 90px;
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.024em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-prose {
+      max-width: 62ch;
+    }
+
+    .about-prose p {
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .about-prose p:last-of-type {
+      margin-bottom: 30px;
+    }
+
+    .ledger {
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-key {
+      font-weight: 500;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .ledger-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ledger-level {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Projects */
+    .projects-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .spotlight {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 30px);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s var(--ease);
+    }
+
+    .spotlight:hover {
+      border-color: var(--line-strong);
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lang-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .lang-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .kind-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink-soft);
+      background: var(--bg);
+    }
+
+    .spotlight h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .spotlight p {
+      margin: 0 0 22px;
+      max-width: 58ch;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Interactive Heybe Mini Launcher */
+    .heybe-launcher {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .heybe-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .heybe-mode {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .heybe-mode:hover {
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .heybe-mode.active {
+      color: var(--accent-ink);
+      background: var(--accent);
+    }
+
+    .heybe-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .heybe-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color 0.18s var(--ease);
+    }
+
+    .heybe-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .heybe-submit {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .heybe-submit:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+      transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .project-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .project-card p {
+      margin: 0 0 22px;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .project-card .project-links {
+      margin-top: auto;
+      justify-content: space-between;
+    }
+
+    .card-kind {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .more-repos {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .more-repos a {
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+      transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .more-repos a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Tools Ledger Grid — perfectly equal cells */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .tool-cell {
+      background: var(--bg-elev);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background-color 0.18s var(--ease);
+    }
+
+    .tool-cell:hover {
+      background: var(--bg-subtle);
+    }
+
+    .tool-cat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tool-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .tool-note {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin-top: auto;
+    }
+
+    /* Contact */
+    .contact-section {
+      border-bottom: 0;
+    }
+
+    .contact-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 36px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-title {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-copy {
+      margin: 0 0 24px;
+      max-width: 52ch;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .mail-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      margin-bottom: 18px;
+    }
+
+    .mail-address {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .mail-address::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mail-address .prompt {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .mail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contact-links {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .contact-links a {
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
       }
     }
 
-    ta.addEventListener('input', function () {
-      st.textContent = 'kaydediliyor…';
-      clearTimeout(timer);
-      timer = setTimeout(save, 400);
-    });
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
 
-    clr.addEventListener('click', function () {
-      if (!ta.value) return;
-      if (!window.confirm('yazdığın not silinsin mi?')) return;
-      ta.value = '';
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      st.textContent = 'temizlendi';
-    });
-  })();
-</script>
+      .section-head {
+        position: static;
+      }
 
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --container: calc(100% - 32px);
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 10px 0;
+        gap: 10px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .project-pair,
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+      }
+
+      .ledger-desc {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .heybe-form {
+        flex-direction: column;
+      }
+
+      .section {
+        scroll-margin-top: 128px;
+      }
+
+      .mail-address {
+        font-size: 12px;
+      }
+
+      .mail-actions {
+        width: 100%;
+      }
+
+      .mail-actions .btn {
+        flex: 1 1 auto;
+        white-space: nowrap;
+        padding: 0 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe atla</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="yontha ana sayfa">yontha<span class="brand-dot">.</span></a>
+      <nav class="nav" aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#araclar">Araçlar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Temayı değiştir" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="themeLabel">Koyu</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Türkiye · Açık kaynak &amp; Linux</div>
+          <h1>Sadece<br /><em>lazım</em> olan.</h1>
+          <p class="hero-lead">
+            Merhaba, ben yontha. Gereksiz katmanlardan arındırılmış küçük araçlar, açık kaynak deneyler ve uzun ömürlü yazılımlar üretiyorum. Kalan vaktimde kitap okur, yeni yerler görür ve Arch Linux kurulumumu bozarım.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projeler">Projeleri incele <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="https://github.com/yontha" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span>Canlı araç: <a href="https://yontha.is-a.dev/heybe/" target="_blank" rel="noopener noreferrer">heybe ↗</a></span>
+            <span>İletişim: <a href="#iletisim">e-posta</a></span>
+          </div>
+        </div>
+
+        <aside class="desk" aria-label="Çalışma masası">
+          <div class="desk-tabs" role="tablist" aria-label="Masa sekmeleri">
+            <div class="tab-group">
+              <button class="desk-tab" id="tab-note" type="button" role="tab" aria-selected="true" aria-controls="panel-note">Not defteri</button>
+              <button class="desk-tab" id="tab-sys" type="button" role="tab" aria-selected="false" aria-controls="panel-sys">Sistem</button>
+            </div>
+            <span class="desk-status" id="deskStatus">hazır</span>
+          </div>
+
+          <div class="desk-panel" id="panel-note" role="tabpanel" aria-labelledby="tab-note">
+            <label for="noteInput" class="sr-only">Tarayıcıda kalıcı not alanı</label>
+            <textarea
+              id="noteInput"
+              class="note-area"
+              maxlength="2000"
+              placeholder="Buraya bir şey yaz. Sekmeyi kapatıp açsan da tarayıcında kalır…"
+            ></textarea>
+            <div class="desk-footer">
+              <span id="noteCount">0 / 2000</span>
+              <button class="mini-btn" id="clearNote" type="button">Temizle</button>
+            </div>
+          </div>
+
+          <div class="desk-panel" id="panel-sys" role="tabpanel" aria-labelledby="tab-sys" hidden>
+            <div class="spec-prompt">$ fetch --minimal</div>
+            <dl class="spec-list">
+              <div class="spec-row"><dt>os</dt><dd>Arch Linux</dd></div>
+              <div class="spec-row"><dt>wm</dt><dd>Hyprland · Quickshell</dd></div>
+              <div class="spec-row"><dt>term</dt><dd>Alacritty + tmux</dd></div>
+              <div class="spec-row"><dt>shell</dt><dd>Bash</dd></div>
+              <div class="spec-row"><dt>editor</dt><dd>VSCodium · Lite XL</dd></div>
+            </dl>
+            <div class="desk-footer">
+              <span>i love valve games.</span>
+              <button class="mini-btn" id="copySpec" type="button">Kopyala</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="hakkimda">
+      <div class="wrap section-grid reveal">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Hakkımda</h2>
+          <p class="section-sub">Önce sorunu anla, sonra en küçük çözümü yaz.</p>
+        </div>
+
+        <div>
+          <div class="about-prose">
+            <p>
+              Basit, anlaşılır ve uzun ömürlü yazılımlara inanıyorum. Her şeyi çözen ağır sistemler yerine tek bir işi temiz yapan küçük araçlar kurcalamak daha çok hoşuma gidiyor.
+            </p>
+            <p>
+              Bilgisayar başında olmadığım zamanlarda kendime vakit ayırır, kitap okur ve yeni yerler görmeyi severim. Masaüstüne döndüğümde ise genellikle kurduğum Linux dağıtımını bozmak ve yeniden düzeltmekle geçer zamanım.
+            </p>
+          </div>
+
+          <div class="ledger" aria-label="Deneyim alanları">
+            <div class="ledger-row">
+              <span class="ledger-key">Linux</span>
+              <span class="ledger-desc">Arch Linux, Debian, Hyprland ve kabuk ortamları</span>
+              <span class="ledger-level">Orta–Uzman</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-key">Git</span>
+              <span class="ledger-desc">Sürüm kontrolü ve açık kaynak proje akışı</span>
+              <span class="ledger-level">Temel</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-key">Python</span>
+              <span class="ledger-desc">Küçük yardımcı araçlar ve kişisel betikler</span>
+              <span class="ledger-level">Temel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projeler">
+      <div class="wrap section-grid reveal">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Projeler</h2>
+          <p class="section-sub">Herkese açık, aktif ve çalışan depolar.</p>
+        </div>
+
+        <div class="projects-stack">
+          <article class="spotlight">
+            <div class="project-top">
+              <span class="lang-tag"><span class="lang-dot" aria-hidden="true"></span>HTML · Python</span>
+              <span class="kind-badge">öne çıkan araç</span>
+            </div>
+            <h3>heybe</h3>
+            <p>
+              Wikipedia, Wikimedia Commons, Google Translate, TDK ve Wiktionary'yi tek bir sade ekranda birleştiren minimal araştırma motoru. Aşağıdan doğrudan sorgu başlatabilirsin.
+            </p>
+
+            <div class="heybe-launcher" aria-label="Heybe hızlı arama">
+              <div class="heybe-modes" role="group" aria-label="Heybe bölümleri">
+                <button class="heybe-mode active" type="button" aria-pressed="true" data-mode="ara" data-placeholder="Wikipedia'da ara (ör. Linux)">Ara</button>
+                <button class="heybe-mode" type="button" aria-pressed="false" data-mode="resim" data-placeholder="Görsel ara…">Resim</button>
+                <button class="heybe-mode" type="button" aria-pressed="false" data-mode="ceviri" data-placeholder="Çevrilecek metni yaz…">Çeviri</button>
+                <button class="heybe-mode" type="button" aria-pressed="false" data-mode="tdk" data-placeholder="TDK'da kelime ara…">TDK</button>
+                <button class="heybe-mode" type="button" aria-pressed="false" data-mode="koken" data-placeholder="Kelime kökeni ara…">Köken</button>
+                <button class="heybe-mode" type="button" aria-pressed="false" data-mode="adlar" data-placeholder="Kişi adı ara…">Adlar</button>
+              </div>
+              <form class="heybe-form" id="heybeForm">
+                <input class="heybe-input" id="heybeQuery" type="text" placeholder="Wikipedia'da ara (ör. Linux)" aria-label="Heybe arama terimi" />
+                <button class="heybe-submit" type="submit">Heybe'de aç ↗</button>
+              </form>
+            </div>
+
+            <div class="project-links">
+              <a href="https://yontha.is-a.dev/heybe/" target="_blank" rel="noopener noreferrer">Canlı uygulama ↗</a>
+              <a href="https://github.com/yontha/heybe" target="_blank" rel="noopener noreferrer">Kaynak kodu ↗</a>
+            </div>
+          </article>
+
+          <div class="project-pair">
+            <article class="project-card">
+              <div class="project-top">
+                <span class="lang-tag"><span class="lang-dot" aria-hidden="true"></span>QML</span>
+                <span class="kind-badge">dotfiles</span>
+              </div>
+              <h3>hypr-dot</h3>
+              <p>Hyprland, Quickshell ve masaüstü ortamı için kendi yapılandırma dosyalarım.</p>
+              <div class="project-links">
+                <span class="card-kind">yapılandırma</span>
+                <a href="https://github.com/yontha/hypr-dot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <span class="lang-tag"><span class="lang-dot" aria-hidden="true"></span>HTML</span>
+                <span class="kind-badge">web</span>
+              </div>
+              <h3>rclone-sayfa</h3>
+              <!-- Buradaki açıklamayı rclone-sayfa projenin gerçek işleviyle değiştirebilirsin -->
+              <p>HTML ile hazırlanmış açık kaynak web projesi.</p>
+              <div class="project-links">
+                <span class="card-kind">statik sayfa</span>
+                <a href="https://github.com/yontha/rclone-sayfa" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="more-repos">
+            Diğer tüm herkese açık depolar için: <a href="https://github.com/yontha?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/yontha ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="araclar">
+      <div class="wrap section-grid reveal">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Severek kullandığım yazılımlar</h2>
+          <p class="section-sub">Her gün elimde olan sade ve güvenilir araçlar.</p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-cell">
+            <span class="tool-cat">İşletim Sistemi</span>
+            <span class="tool-name">Arch Linux</span>
+            <span class="tool-note">Ana sistem. Sunucu ve stabil işlerde Debian.</span>
+          </div>
+          <div class="tool-cell">
+            <span class="tool-cat">Pencere Yöneticisi</span>
+            <span class="tool-name">Hyprland</span>
+            <span class="tool-note">Quickshell ile kendi masaüstü düzenim.</span>
+          </div>
+          <div class="tool-cell">
+            <span class="tool-cat">Terminal &amp; Kabuk</span>
+            <span class="tool-name">Alacritty</span>
+            <span class="tool-note">tmux ve Bash ile hızlı, hafif çalışma akışı.</span>
+          </div>
+          <div class="tool-cell">
+            <span class="tool-cat">Editör</span>
+            <span class="tool-name">VSCodium</span>
+            <span class="tool-note">Hızlı düzenlemeler için yanında Lite XL.</span>
+          </div>
+          <div class="tool-cell">
+            <span class="tool-cat">Programlama</span>
+            <span class="tool-name">Python &amp; Git</span>
+            <span class="tool-note">Küçük araçlar, otomasyon ve sürüm kontrolü.</span>
+          </div>
+          <div class="tool-cell">
+            <span class="tool-cat">Not Alma</span>
+            <span class="tool-name">Markdown</span>
+            <span class="tool-note">Düz metin, taşınabilir ve zamana dayanıklı.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="iletisim">
+      <div class="wrap section-grid reveal">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>İletişim</h2>
+          <p class="section-sub">Kısa bir mesaj, öneri ya da sadece selam.</p>
+        </div>
+
+        <div class="contact-card">
+          <h3 class="contact-title">Bir fikrin veya sorun varsa yaz.</h3>
+          <p class="contact-copy">
+            Formlarla uğraşmaya gerek yok; doğrudan e-posta gönderebilir ya da tek tıkla adresi kopyalayabilirsin.
+          </p>
+          <div class="mail-bar">
+            <span class="mail-address"><span class="prompt">$</span>iletisim.underage071@passinbox.com</span>
+            <div class="mail-actions">
+              <button class="btn btn-secondary" id="copyMail" type="button">Kopyala</button>
+              <a class="btn btn-primary" href="mailto:iletisim.underage071@passinbox.com">E-posta gönder <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/yontha" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://yontha.is-a.dev/heybe/" target="_blank" rel="noopener noreferrer">Heybe ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>yontha · 2026</span>
+      <div class="footer-links">
+        <a href="#top">Başa dön ↑</a>
+        <a href="https://github.com/yontha" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#projeler">Projeler</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeToggle = document.getElementById("themeToggle");
+      var themeLabel = document.getElementById("themeLabel");
+      var themeIcon = document.getElementById("themeIcon");
+
+      var sunPath = '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>';
+      var moonPath = '<path d="M20.2 14.5A8.2 8.2 0 1 1 9.5 3.8a6.5 6.5 0 0 0 10.7 10.7z"/>';
+
+      function syncThemeUI() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeLabel.textContent = isDark ? "Açık" : "Koyu";
+        themeIcon.innerHTML = isDark ? sunPath : moonPath;
+      }
+
+      syncThemeUI();
+
+      themeToggle.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("yontha-theme", next); } catch (e) {}
+        syncThemeUI();
+      });
+
+      /* Scroll progress & active nav */
+      var progressBar = document.getElementById("progressBar");
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+      var sections = navLinks.map(function (a) {
+        return document.querySelector(a.getAttribute("href"));
+      }).filter(Boolean);
+
+      function onScroll() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        progressBar.style.transform = "scaleX(" + ratio + ")";
+
+        var current = "";
+        sections.forEach(function (sec) {
+          var rect = sec.getBoundingClientRect();
+          if (rect.top <= 160) current = "#" + sec.id;
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === current);
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* Desk Tabs */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".desk-tab"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".desk-panel"));
+      var deskStatus = document.getElementById("deskStatus");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var targetId = tab.getAttribute("aria-controls");
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+          panels.forEach(function (p) { p.hidden = p.id !== targetId; });
+          deskStatus.textContent = targetId === "panel-sys" ? "arch · tty" : "yerel kayıt";
+        });
+      });
+
+      /* Persistent Note */
+      var noteInput = document.getElementById("noteInput");
+      var noteCount = document.getElementById("noteCount");
+      var clearNote = document.getElementById("clearNote");
+      var NOTE_KEY = "yontha-note";
+
+      try {
+        var savedNote = localStorage.getItem(NOTE_KEY);
+        if (savedNote) noteInput.value = savedNote;
+      } catch (e) {}
+
+      function updateNoteMeta(statusText) {
+        noteCount.textContent = noteInput.value.length + " / 2000";
+        if (statusText) deskStatus.textContent = statusText;
+      }
+
+      updateNoteMeta(noteInput.value ? "kaydedildi" : "hazır");
+
+      var saveTimer;
+      noteInput.addEventListener("input", function () {
+        updateNoteMeta("yazılıyor…");
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () {
+          try {
+            if (noteInput.value) {
+              localStorage.setItem(NOTE_KEY, noteInput.value);
+              updateNoteMeta("kaydedildi");
+            } else {
+              localStorage.removeItem(NOTE_KEY);
+              updateNoteMeta("temizlendi");
+            }
+          } catch (e) {
+            updateNoteMeta("kayıt kapalı");
+          }
+        }, 280);
+      });
+
+      clearNote.addEventListener("click", function () {
+        noteInput.value = "";
+        try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
+        updateNoteMeta("temizlendi");
+        noteInput.focus();
+      });
+
+      /* Copy Spec */
+      var copySpec = document.getElementById("copySpec");
+      var specText = "yontha@arch\nos     : Arch Linux\nwm     : Hyprland · Quickshell\nterm   : Alacritty + tmux\nshell  : Bash\neditor : VSCodium · Lite XL";
+
+      function copyWithFeedback(text, btn, defaultLabel, doneLabel) {
+        function flash() {
+          btn.textContent = doneLabel;
+          setTimeout(function () { btn.textContent = defaultLabel; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(flash).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); flash(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      copySpec.addEventListener("click", function () {
+        copyWithFeedback(specText, copySpec, "Kopyala", "Kopyalandı ✓");
+      });
+
+      /* Copy Email */
+      var copyMail = document.getElementById("copyMail");
+      copyMail.addEventListener("click", function () {
+        copyWithFeedback("iletisim.underage071@passinbox.com", copyMail, "Kopyala", "Kopyalandı ✓");
+      });
+
+      /* Heybe Quick Launcher */
+      var heybeMode = "ara";
+      var heybeModes = Array.prototype.slice.call(document.querySelectorAll(".heybe-mode"));
+      var heybeQuery = document.getElementById("heybeQuery");
+      var heybeForm = document.getElementById("heybeForm");
+
+      heybeModes.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          heybeMode = btn.getAttribute("data-mode");
+          heybeModes.forEach(function (b) {
+            var selected = b === btn;
+            b.classList.toggle("active", selected);
+            b.setAttribute("aria-pressed", String(selected));
+          });
+          heybeQuery.placeholder = btn.getAttribute("data-placeholder") || "Heybe'de ara…";
+          heybeQuery.focus();
+        });
+      });
+
+      heybeForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = heybeQuery.value.trim();
+        var base = "https://yontha.is-a.dev/heybe/#" + heybeMode;
+        var url = q ? base + "/" + encodeURIComponent(q) : base;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      /* Section reveal */
+      var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+    })();
+  </script>
 </body>
 </html>
