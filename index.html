@@ -42,6 +42,7 @@ li span{display:block;color:var(--soft)}
 footer{margin-top:72px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer select{border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
 footer select:hover{color:var(--ink)}
+#mail{background:none;border:0;border-radius:0;padding:0;color:var(--blue);font-weight:400;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ footer select:hover{color:var(--ink)}
   <p><a href="https://yontha.tr/blog/">yontha.tr/blog</a> — Deneyimlerimi paylaştığım blog.</p>
 
   <h2>İletişim</h2>
-  <p><a href="mailto:yontha@proton.me">yontha@proton.me</a></p>
+  <p id="iletisim"><noscript>yontha [at] proton [dot] me</noscript></p>
 
   <footer>
     <span>2026</span>
@@ -115,6 +116,24 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
   var url = "https://yontha.tr/heybe/#" + document.getElementById("mode").value;
   location.href = q ? url + "/" + encodeURIComponent(q) : url;
 });
+(function () {
+  var box = document.getElementById("iletisim");
+  if (!box) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "mail";
+  btn.textContent = "E-postayı göster";
+  btn.addEventListener("click", function () {
+    var addr = "ahtnoy".split("").reverse().join("") +
+               String.fromCharCode(64) +
+               "em.notorp".split("").reverse().join("");
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    box.replaceChild(a, btn);
+  });
+  box.appendChild(btn);
+})();
 </script>
 </body>
 </html>
