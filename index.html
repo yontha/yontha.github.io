@@ -43,6 +43,21 @@ footer{margin-top:72px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;just
 footer select{border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
 footer select:hover{color:var(--ink)}
 #mail{background:none;border:0;border-radius:0;padding:0;color:var(--blue);font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.gh-wrap{overflow-x:auto;padding-bottom:4px}
+.gh-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:2px;min-width:540px}
+.gh-grid i{display:block;aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
+.gh-grid i.pad{background:transparent}
+.gh-grid i[data-l="1"]{background:color-mix(in srgb,var(--blue) 28%,var(--line))}
+.gh-grid i[data-l="2"]{background:color-mix(in srgb,var(--blue) 52%,var(--line))}
+.gh-grid i[data-l="3"]{background:color-mix(in srgb,var(--blue) 76%,var(--line))}
+.gh-grid i[data-l="4"]{background:var(--blue)}
+.gh-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:.85rem;color:var(--soft)}
+.gh-leg{display:inline-flex;align-items:center;gap:3px}
+.gh-leg i{width:9px;height:9px;border-radius:2px;display:inline-block;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
+.gh-leg i[data-l="1"]{background:color-mix(in srgb,var(--blue) 28%,var(--line))}
+.gh-leg i[data-l="2"]{background:color-mix(in srgb,var(--blue) 52%,var(--line))}
+.gh-leg i[data-l="3"]{background:color-mix(in srgb,var(--blue) 76%,var(--line))}
+.gh-leg i[data-l="4"]{background:var(--blue)}
 </style>
 </head>
 <body>
@@ -83,6 +98,15 @@ footer select:hover{color:var(--ink)}
     <li><a href="https://github.com/yontha?tab=repositories">Diğer depolar</a><span>Hepsi GitHub’da.</span></li>
   </ul>
 
+<section id="gh-sec" hidden>
+    <h2>Katkılar</h2>
+    <div class="gh-wrap" id="gh-wrap"><div class="gh-grid" id="gh-grid"></div></div>
+    <div class="gh-meta">
+      <span id="gh-total"></span>
+      <span class="gh-leg">Az <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> Çok</span>
+    </div>
+  </section>  
+  
 <h2>Blog</h2>
   <p><a href="https://yontha.tr/blog/">yontha.tr/blog</a> — Deneyimlerimi paylaştığım blog.</p>
 
@@ -134,6 +158,38 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
   });
   box.appendChild(btn);
 })();
+
+fetch("https://raw.githubusercontent.com/yontha/yontha.github.io/main/contribs.json")
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    if (!d || !Array.isArray(d.weeks) || !d.weeks.length) return;
+    var grid = document.getElementById("gh-grid");
+    var frag = document.createDocumentFragment();
+    var first = d.weeks[0][0];
+    if (first) {
+      var pad = new Date(first[0] + "T00:00:00Z").getUTCDay();
+      for (var p = 0; p < pad; p++) {
+        var sp = document.createElement("i");
+        sp.className = "pad";
+        frag.appendChild(sp);
+      }
+    }
+    d.weeks.forEach(function (w) {
+      w.forEach(function (day) {
+        var el = document.createElement("i");
+        el.dataset.l = day[2];
+        el.title = day[0] + ": " + (day[1] ? day[1] + " katkı" : "katkı yok");
+        frag.appendChild(el);
+      });
+    });
+    grid.appendChild(frag);
+    document.getElementById("gh-total").textContent = "Son bir yılda " + d.total + " katkı";
+    document.getElementById("gh-sec").hidden = false;
+    var wrap = document.getElementById("gh-wrap");
+    wrap.scrollLeft = wrap.scrollWidth;
+  })
+  .catch(function () {});  
+  
 </script>
 <script data-goatcounter="https://yontha.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
