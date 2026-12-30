@@ -26,7 +26,7 @@ yontha.tr - kaynak kodumu okumaya mı geldin?
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff;--on:#000}
+:root{color-scheme:dark;--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}
 :root[data-theme=auto]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
@@ -169,20 +169,20 @@ footer select:hover{color:var(--ink)}
     <span>2026</span>
     <label>Tema
       <select id="theme">
-        <option value="">Karanlık</option>
+        <option value="">Varsayılan</option>
         <option value="auto">Otomatik</option>
         <option value="light">Açık</option>
         <option value="catppuccin">Catppuccin</option>
         <option value="rose">Rosé</option>
         <option value="amber">Amber</option>
+        <option value="karanlik">Karanlık</option>
       </select>
     </label>
   </footer>
 </main>
 <script>
 var theme = document.getElementById("theme");
-var saved = document.documentElement.dataset.theme || "";
-theme.value = saved === "karanlik" ? "" : saved;
+theme.value = document.documentElement.dataset.theme || "";
 if (theme.selectedIndex < 0) theme.value = "";
 theme.addEventListener("change", function () {
   document.documentElement.dataset.theme = theme.value;
