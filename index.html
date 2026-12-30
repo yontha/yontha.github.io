@@ -6,13 +6,13 @@ __   __   ___    _   _   _____   _   _      _
   | |   | |_| | | |\  |   | |   |  _  |  / ___ \
   |_|    \___/  |_| \_|   |_|   |_| |_| /_/   \_\
 
-yontha.tr · selam kaynak kod okuyan insan
+yontha.tr - kaynak kodumu okumaya mı geldin?
 -->
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <title>yontha</title>
 <meta name="description" content="yontha’nın sitesi: heybe, diğer projeler ve iletişim.">
 <link rel="canonical" href="https://yontha.tr/">
@@ -26,8 +26,9 @@ yontha.tr · selam kaynak kod okuyan insan
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}}
+:root{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff;--on:#000}
+:root[data-theme=auto]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
+@media (prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
 :root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--blue:#cba6f7;--on:#1e1e2e}
 :root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--blue:#ebbcba;--on:#191724}
@@ -66,6 +67,13 @@ footer{margin-top:72px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;just
 footer select{border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
 footer select:hover{color:var(--ink)}
 #mail{background:none;border:0;border-radius:0;padding:0;color:var(--blue);font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.pgp-line{font-size:.9rem}
+.pgp-fp{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.pgp-fp code{min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+#copy-pgp{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;padding:0;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--soft);font-weight:400;transition:color .15s,border-color .15s}
+#copy-pgp:hover{color:var(--ink);border-color:var(--line)}
+#copy-pgp.copied{color:var(--blue);border-color:var(--blue)}
+#copy-pgp svg{width:15px;height:15px;display:block}
 .gh-wrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) var(--bg)}
 .gh-board{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:5px;width:100%}
 .gh-corner{grid-column:1;grid-row:1;position:sticky;left:0;background:var(--bg);z-index:2}
@@ -91,7 +99,7 @@ footer select:hover{color:var(--ink)}
 .gh-leg i{width:11px;height:11px;border-radius:2px;display:inline-block;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
 @media (max-width:620px){.gh-board{min-width:610px}}
 .theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .65s cubic-bezier(.4,0,.2,1),color .65s cubic-bezier(.4,0,.2,1),border-color .65s cubic-bezier(.4,0,.2,1),outline-color .65s cubic-bezier(.4,0,.2,1)!important}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after,h2 a.anchor{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after,h2 a.anchor,#copy-pgp{transition:none!important}}
 </style>
 </head>
 <body>
@@ -155,25 +163,26 @@ footer select:hover{color:var(--ink)}
 
   <h2 id="iletisim">İletişim<a class="anchor" href="#iletisim" aria-label="Bu bölüme bağlantı">#</a></h2>
   <p id="eposta"><noscript>yontha [at] proton [dot] me</noscript></p>
-  <p class="soft" style="font-size:.9rem">PGP: <a href="/pgp.asc">pgp.asc</a> · <code>14BA 1D98 96CD 939A 3863 2FC4 C152 D677 C0C4 FA64</code></p>
+  <p class="soft pgp-line">PGP: <a href="/pgp.asc">pgp.asc</a> · <span class="pgp-fp"><code id="pgp-fp">14BA 1D98 96CD 939A 3863 2FC4 C152 D677 C0C4 FA64</code><button type="button" id="copy-pgp" aria-label="PGP parmak izini kopyala" title="Kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></p>
 
   <footer>
     <span>2026</span>
     <label>Tema
       <select id="theme">
-        <option value="">Otomatik</option>
+        <option value="">Karanlık</option>
+        <option value="auto">Otomatik</option>
         <option value="light">Açık</option>
         <option value="catppuccin">Catppuccin</option>
         <option value="rose">Rosé</option>
         <option value="amber">Amber</option>
-        <option value="karanlik">Karanlık</option>
       </select>
     </label>
   </footer>
 </main>
 <script>
 var theme = document.getElementById("theme");
-theme.value = document.documentElement.dataset.theme || "";
+var saved = document.documentElement.dataset.theme || "";
+theme.value = saved === "karanlik" ? "" : saved;
 if (theme.selectedIndex < 0) theme.value = "";
 theme.addEventListener("change", function () {
   document.documentElement.dataset.theme = theme.value;
@@ -202,6 +211,49 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
     box.replaceChild(a, btn);
   });
   box.appendChild(btn);
+})();
+
+(function () {
+  var btn = document.getElementById("copy-pgp");
+  var fp = document.getElementById("pgp-fp");
+  if (!btn || !fp) return;
+  var copyIcon = btn.innerHTML;
+  var okIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var timer;
+  function done() {
+    clearTimeout(timer);
+    btn.innerHTML = okIcon;
+    btn.classList.add("copied");
+    btn.setAttribute("aria-label", "Kopyalandı");
+    btn.title = "Kopyalandı";
+    timer = setTimeout(function () {
+      btn.innerHTML = copyIcon;
+      btn.classList.remove("copied");
+      btn.setAttribute("aria-label", "PGP parmak izini kopyala");
+      btn.title = "Kopyala";
+    }, 1600);
+  }
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) done();
+  }
+  btn.addEventListener("click", function () {
+    var text = fp.textContent.trim();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+    } else {
+      fallback(text);
+    }
+  });
 })();
 
 (function () {
