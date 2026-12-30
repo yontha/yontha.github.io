@@ -64,6 +64,9 @@ li span{display:block;color:var(--soft)}
 footer{margin-top:72px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer select{border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
 footer select:hover{color:var(--ink)}
+footer label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+footer label svg{width:16px;height:16px;flex-shrink:0}
+footer label:hover,footer label:hover select{color:var(--ink)}
 #mail{background:none;border:0;border-radius:0;padding:0;color:var(--blue);font-weight:400;text-decoration:underline;text-underline-offset:3px}
 .pgp-line{font-size:.9rem}
 .pgp-fp{display:inline-flex;align-items:center;gap:6px;max-width:100%}
@@ -165,9 +168,10 @@ footer select:hover{color:var(--ink)}
   <p class="soft pgp-line">PGP: <a href="/pgp.asc">pgp.asc</a> · <span class="pgp-fp"><code id="pgp-fp">14BA 1D98 96CD 939A 3863 2FC4 C152 D677 C0C4 FA64</code><button type="button" id="copy-pgp" aria-label="PGP parmak izini kopyala" title="Kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></p>
 
   <footer>
-    <span>2026</span>
-    <label>Tema
-      <select id="theme">
+    <span>yontha · 2026</span>
+    <label title="Tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="13.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <select id="theme" aria-label="Tema">
         <option value="">Varsayılan</option>
         <option value="light">Açık</option>
         <option value="catppuccin">Catppuccin</option>
