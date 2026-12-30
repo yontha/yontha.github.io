@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
-:root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--blue:#cba6f7;--on:#1e1e2e}
-:root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--blue:#ebbcba;--on:#191724}
-:root[data-theme=amber]{color-scheme:dark;--bg:#1a1408;--ink:#ffe7b3;--soft:#c7a96b;--line:#4a3b17;--blue:#ffb000;--on:#1a1408}
-:root[data-theme=karanlik]{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff;--on:#000}
+:root{color-scheme:light dark;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8}
+@media (prefers-color-scheme:dark){:root{--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8}
+:root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--blue:#cba6f7}
+:root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--blue:#ebbcba}
+:root[data-theme=amber]{color-scheme:dark;--bg:#1a1408;--ink:#ffe7b3;--soft:#c7a96b;--line:#4a3b17;--blue:#ffb000}
+:root[data-theme=karanlik]{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
 main{max-width:820px;min-height:100vh;margin:0 auto;padding:64px 22px 48px;display:flex;flex-direction:column}
@@ -26,16 +26,10 @@ p{margin:0 0 14px;max-width:62ch}
 a{color:var(--blue);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;color:var(--soft);word-break:break-all;margin:0 0 24px}
-.links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 40px;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0;align-items:center}
 .links span{color:var(--soft)}
-form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
-select,input,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
-input{flex:1;min-width:180px}
-#mode{-webkit-appearance:none;appearance:none;padding-right:28px;cursor:pointer;background:linear-gradient(45deg,transparent 50%,var(--soft) 50%) right 15px center/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,var(--soft) 50%) right 10px center/5px 5px no-repeat var(--bg)}
-button{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600;cursor:pointer}
-.soft,footer{color:var(--soft)}
-footer{margin-top:auto;padding-top:72px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-footer select{border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
+footer{margin-top:auto;padding-top:72px;font-size:.9rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer select{font:inherit;background:var(--bg);border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
 footer select:hover{color:var(--ink)}
 </style>
 </head>
@@ -52,20 +46,6 @@ footer select:hover{color:var(--ink)}
     <span aria-hidden="true">·</span>
     <a href="/heybe/">Heybe</a>
   </nav>
-
-  <p class="soft">Aradığını belki <a href="/heybe/">heybe</a> bulur:</p>
-  <form id="heybe">
-    <select id="mode" aria-label="Arama türü">
-      <option value="ara">Wikipedia</option>
-      <option value="resim">Resim</option>
-      <option value="ceviri">Çeviri</option>
-      <option value="tdk">TDK</option>
-      <option value="koken">Köken</option>
-      <option value="adlar">Adlar</option>
-    </select>
-    <input id="q" type="search" placeholder="Ne arıyorsun?" aria-label="Aranacak şey">
-    <button>Ara</button>
-  </form>
 
   <footer>
     <span>2026</span>
@@ -94,12 +74,6 @@ if (p && location.pathname) {
   p.textContent = location.pathname;
   p.hidden = false;
 }
-document.getElementById("heybe").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var q = document.getElementById("q").value.trim();
-  var url = "https://yontha.tr/heybe/#" + document.getElementById("mode").value;
-  location.href = q ? url + "/" + encodeURIComponent(q) : url;
-});
 </script>
 </body>
 </html>
