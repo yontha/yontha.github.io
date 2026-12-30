@@ -27,8 +27,6 @@ yontha.tr - kaynak kodumu okumaya mı geldin?
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}
-:root[data-theme=auto]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
-@media (prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff;--on:#10131c}}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8;--on:#fff}
 :root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--blue:#cba6f7;--on:#1e1e2e}
 :root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--blue:#ebbcba;--on:#191724}
@@ -170,7 +168,6 @@ footer select:hover{color:var(--ink)}
     <label>Tema
       <select id="theme">
         <option value="">Varsayılan</option>
-        <option value="auto">Otomatik</option>
         <option value="light">Açık</option>
         <option value="catppuccin">Catppuccin</option>
         <option value="rose">Rosé</option>
@@ -183,7 +180,7 @@ footer select:hover{color:var(--ink)}
 <script>
 var theme = document.getElementById("theme");
 theme.value = document.documentElement.dataset.theme || "";
-if (theme.selectedIndex < 0) theme.value = "";
+if (theme.selectedIndex < 0) { theme.value = ""; document.documentElement.dataset.theme = ""; }
 theme.addEventListener("change", function () {
   document.documentElement.dataset.theme = theme.value;
   try { localStorage.setItem("yontha-theme", theme.value); } catch (e) {}
