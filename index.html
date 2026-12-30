@@ -1,11 +1,23 @@
 <!DOCTYPE html>
+<!--
+__   __   ___    _   _   _____   _   _      _
+\ \ / /  / _ \  | \ | | |_   _| | | | |    / \
+ \ V /  | | | | |  \| |   | |   | |_| |   / _ \
+  | |   | |_| | | |\  |   | |   |  _  |  / ___ \
+  |_|    \___/  |_| \_|   |_|   |_| |_| /_/   \_\
+
+yontha.tr · selam kaynak kod okuyan insan
+-->
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>yontha</title>
 <meta name="description" content="yontha’nın sitesi: heybe, diğer projeler ve iletişim.">
 <link rel="canonical" href="https://yontha.tr/">
+<link rel="me" href="https://github.com/yontha">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:title" content="yontha">
 <meta property="og:url" content="https://yontha.tr/">
 <link rel="icon" type="image/png" href="icon1.png">
@@ -22,10 +34,19 @@
 :root[data-theme=amber]{color-scheme:dark;--bg:#1a1408;--ink:#ffe7b3;--soft:#c7a96b;--line:#4a3b17;--blue:#ffb000;--on:#1a1408}
 :root[data-theme=karanlik]{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff;--on:#000}
 *{box-sizing:border-box}
+::selection{background:var(--blue);color:var(--on)}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line) var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--soft)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
 main{max-width:820px;margin:0 auto;padding:64px 22px 48px}
-h1{margin:0 0 28px;font-size:clamp(4rem,19vw,8rem);line-height:.95;font-weight:800;letter-spacing:-.05em;color:var(--blue)}
-h2{margin:64px 0 12px;font-size:1.35rem;font-weight:600}
+h1{width:fit-content;margin:0 0 28px;font-size:clamp(4rem,19vw,8rem);line-height:.95;font-weight:800;letter-spacing:-.05em;color:var(--blue);-webkit-user-select:none;user-select:none}
+h2{margin:64px 0 12px;font-size:1.35rem;font-weight:600;scroll-margin-top:24px}
+h2 a.anchor{margin-left:.35em;color:var(--soft);font-weight:400;text-decoration:none;opacity:0;transition:opacity .15s}
+h2:hover a.anchor,h2:focus-within a.anchor{opacity:1}
+h2 a.anchor:hover{color:var(--blue)}
 p{margin:0 0 14px;max-width:62ch}
 a{color:var(--blue);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -45,22 +66,32 @@ footer{margin-top:72px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;just
 footer select{border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
 footer select:hover{color:var(--ink)}
 #mail{background:none;border:0;border-radius:0;padding:0;color:var(--blue);font-weight:400;text-decoration:underline;text-underline-offset:3px}
-.gh-wrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.gh-months{display:grid;grid-template-columns:repeat(var(--cols,53),minmax(0,1fr));gap:3px;margin-bottom:5px;font-size:.75rem;line-height:1.2;color:var(--soft);height:1.2em}
+.gh-wrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) var(--bg)}
+.gh-board{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:5px;width:100%}
+.gh-corner{grid-column:1;grid-row:1;position:sticky;left:0;background:var(--bg);z-index:2}
+.gh-months{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(var(--cols,53),minmax(0,1fr));gap:3px;font-size:12px;line-height:1.2;color:var(--soft);min-height:1.2em}
+.gh-months:empty::before{content:"\00a0"}
 .gh-months span{grid-row:1;white-space:nowrap}
-.gh-grid{display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--cols,53),minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:3px;width:100%}
-.gh-grid i{display:block;width:100%;aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
-.gh-grid i.pad{background:transparent}
+.gh-days{grid-column:1;grid-row:2;position:sticky;left:0;z-index:2;background:var(--bg);padding-right:2px;display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font-size:10px;line-height:1;color:var(--soft)}
+.gh-days span{display:flex;align-items:center;height:0;min-height:0;align-self:center;overflow:visible;white-space:nowrap}
+.gh-grid{grid-column:2;grid-row:2;display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--cols,53),minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:3px;width:100%}
+.gh-grid:empty{aspect-ratio:53/7;border-radius:3px;background:color-mix(in srgb,var(--line) 28%,var(--bg))}
+.gh-grid i{display:block;width:100%;aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--line) 55%,var(--bg));cursor:pointer}
+.gh-grid i.pad{background:transparent;cursor:default}
 .gh-grid i[data-l="1"],.gh-leg i[data-l="1"]{background:color-mix(in srgb,var(--blue) 28%,var(--line))}
 .gh-grid i[data-l="2"],.gh-leg i[data-l="2"]{background:color-mix(in srgb,var(--blue) 52%,var(--line))}
 .gh-grid i[data-l="3"],.gh-leg i[data-l="3"]{background:color-mix(in srgb,var(--blue) 76%,var(--line))}
 .gh-grid i[data-l="4"],.gh-leg i[data-l="4"]{background:var(--blue)}
-.gh-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:.85rem;color:var(--soft)}
+.gh-grid i:not(.pad):hover{outline:1px solid var(--soft);outline-offset:0}
+.gh-grid i.active{outline:1.5px solid var(--ink);outline-offset:.5px;position:relative;z-index:1}
+.gh-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:10px;font-size:.85rem;color:var(--soft);min-height:1.4em}
+#gh-info{font-variant-numeric:tabular-nums}
+#gh-info:empty::before{content:"\00a0"}
 .gh-leg{display:inline-flex;align-items:center;gap:3px}
 .gh-leg i{width:11px;height:11px;border-radius:2px;display:inline-block;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
-@media (max-width:620px){.gh-months,.gh-grid{min-width:580px}}
-h1{width:fit-content;-webkit-user-select:none;user-select:none}
+@media (max-width:620px){.gh-board{min-width:610px}}
 .theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .65s cubic-bezier(.4,0,.2,1),color .65s cubic-bezier(.4,0,.2,1),border-color .65s cubic-bezier(.4,0,.2,1),outline-color .65s cubic-bezier(.4,0,.2,1)!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after,h2 a.anchor{transition:none!important}}
 </style>
 </head>
 <body>
@@ -81,10 +112,10 @@ h1{width:fit-content;-webkit-user-select:none;user-select:none}
   </form>
   <p class="soft">Bu <a href="https://yontha.tr/heybe/">heybe</a>. Wikipedia, çeviri, TDK falan tek yerde dursun diye yaptım.</p>
 
-  <h2>Ben kimim?</h2>
+  <h2 id="hakkimda">Ben kimim?<a class="anchor" href="#hakkimda" aria-label="Bu bölüme bağlantı">#</a></h2>
   <p>Tek işi düzgün yapan araçlar yapmayı seviyorum. Bilgisayar başında değilsem kitap okuyorum ya da yeni bir yer görüyorum. Başındaysam büyük ihtimalle linux kurulumumu bozmuşumdur, düzeltiyorum.</p>
 
-  <h2>Kullandığım araçlar</h2>
+  <h2 id="araclar">Kullandığım araçlar<a class="anchor" href="#araclar" aria-label="Bu bölüme bağlantı">#</a></h2>
   <ul class="kit">
     <li>Arch Linux, sunucuda Debian<span>Sistem</span></li>
     <li>Hyprland, barım quickshell<span>Masaüstü</span></li>
@@ -94,30 +125,37 @@ h1{width:fit-content;-webkit-user-select:none;user-select:none}
     <li>Genel olarak obsidian<span>Not</span></li>
   </ul>
 
-  <h2>Projeler</h2>
+  <h2 id="projeler">Projeler<a class="anchor" href="#projeler" aria-label="Bu bölüme bağlantı">#</a></h2>
   <ul>
     <li><a href="https://github.com/yontha/heybe">heybe</a><span>Yukarıdaki arama aracının kodu.</span></li>
     <li><a href="https://github.com/yontha/hypr-dot">hypr-dot</a><span>Masaüstü ayar dosyalarım.</span></li>
+    <li><a href="https://github.com/yontha/ytdlp-tools">ytdlp-tools</a><span>yt-dlp için yardımcı araçlar.</span></li>
     <li><a href="https://github.com/yontha?tab=repositories">Diğer depolar</a><span>Hepsi GitHub’da.</span></li>
   </ul>
 
-  <section id="gh-sec" hidden>
-    <h2>Katkılar</h2>
+  <section id="gh-sec">
+    <h2 id="katkilar">Katkılar<a class="anchor" href="#katkilar" aria-label="Bu bölüme bağlantı">#</a></h2>
     <div class="gh-wrap" id="gh-wrap">
-      <div class="gh-months" id="gh-months" aria-hidden="true"></div>
-      <div class="gh-grid" id="gh-grid"></div>
+      <div class="gh-board">
+        <div class="gh-corner" aria-hidden="true"></div>
+        <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+        <div class="gh-days" aria-hidden="true">
+          <span></span><span>Pzt</span><span></span><span>Çar</span><span></span><span>Cum</span><span></span>
+        </div>
+        <div class="gh-grid" id="gh-grid"></div>
+      </div>
     </div>
     <div class="gh-meta">
-      <span id="gh-total"></span>
+      <span id="gh-info"></span>
       <span class="gh-leg">Az <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> Çok</span>
     </div>
   </section>
 
-  <h2>Blog</h2>
+  <h2 id="blog">Blog<a class="anchor" href="#blog" aria-label="Bu bölüme bağlantı">#</a></h2>
   <p><a href="https://yontha.tr/blog/">yontha.tr/blog</a> — Deneyimlerimi paylaştığım blog.</p>
 
-  <h2>İletişim</h2>
-  <p id="iletisim"><noscript>yontha [at] proton [dot] me</noscript></p>
+  <h2 id="iletisim">İletişim<a class="anchor" href="#iletisim" aria-label="Bu bölüme bağlantı">#</a></h2>
+  <p id="eposta"><noscript>yontha [at] proton [dot] me</noscript></p>
   <p class="soft" style="font-size:.9rem">PGP: <a href="/pgp.asc">pgp.asc</a> · <code>14BA 1D98 96CD 939A 3863 2FC4 C152 D677 C0C4 FA64</code></p>
 
   <footer>
@@ -149,7 +187,7 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
   location.href = q ? url + "/" + encodeURIComponent(q) : url;
 });
 (function () {
-  var box = document.getElementById("iletisim");
+  var box = document.getElementById("eposta");
   if (!box) return;
   var btn = document.createElement("button");
   btn.type = "button";
@@ -167,61 +205,122 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
   box.appendChild(btn);
 })();
 
-fetch("https://raw.githubusercontent.com/yontha/yontha.github.io/main/contribs.json")
-  .then(function (r) { return r.ok ? r.json() : null; })
-  .then(function (d) {
-    if (!d || !Array.isArray(d.weeks) || !d.weeks.length) return;
-    var MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-    var months = document.getElementById("gh-months");
-    var grid = document.getElementById("gh-grid");
-    var mfrag = document.createDocumentFragment();
-    var frag = document.createDocumentFragment();
-    var pad = 0;
-    if (d.weeks[0] && d.weeks[0][0]) {
-      pad = new Date(d.weeks[0][0][0] + "T00:00:00Z").getUTCDay();
-      for (var p = 0; p < pad; p++) {
-        var sp = document.createElement("i");
-        sp.className = "pad";
-        frag.appendChild(sp);
-      }
-    }
-    var totalCells = pad;
-    d.weeks.forEach(function (w) { totalCells += w.length; });
-    var cols = Math.ceil(totalCells / 7);
-    months.style.setProperty("--cols", cols);
-    grid.style.setProperty("--cols", cols);
+(function () {
+  var sec = document.getElementById("gh-sec");
+  var grid = document.getElementById("gh-grid");
+  var months = document.getElementById("gh-months");
+  var info = document.getElementById("gh-info");
+  if (!sec || !grid || !months || !info) return;
+  var MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+  var totalText = "";
+  var pinned = null;
 
-    var lastMonth = -1, lastCol = -4;
-    d.weeks.forEach(function (w, wi) {
-      var firstDay = w[0] && w[0][0];
-      if (firstDay) {
-        var m = parseInt(firstDay.slice(5, 7), 10) - 1;
-        var nextDay = d.weeks[wi + 1] && d.weeks[wi + 1][0] && d.weeks[wi + 1][0][0];
-        var nextM = nextDay ? parseInt(nextDay.slice(5, 7), 10) - 1 : m;
-        if (m !== lastMonth && wi - lastCol >= 3 && cols - wi >= 3 && !(wi === 0 && nextM !== m)) {
-          var ml = document.createElement("span");
-          ml.style.gridColumn = String(wi + 1);
-          ml.textContent = MONTHS[m];
-          mfrag.appendChild(ml);
-          lastMonth = m;
-          lastCol = wi;
+  function fmt(iso, count) {
+    var p = iso.split("-");
+    var m = MONTHS[parseInt(p[1], 10) - 1] || p[1];
+    return parseInt(p[2], 10) + " " + m + " " + p[0] + " · " + (count ? count + " katkı" : "katkı yok");
+  }
+
+  function show(el) {
+    info.textContent = el ? fmt(el.dataset.d, parseInt(el.dataset.c, 10)) : totalText;
+  }
+
+  function clearPin() {
+    if (pinned) {
+      pinned.classList.remove("active");
+      pinned = null;
+    }
+    show(null);
+  }
+
+  grid.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var el = e.target;
+    if (el.tagName === "I" && !el.classList.contains("pad")) show(el);
+  });
+
+  grid.addEventListener("pointerleave", function () {
+    show(pinned);
+  });
+
+  grid.addEventListener("click", function (e) {
+    var el = e.target;
+    if (el.tagName !== "I" || el.classList.contains("pad")) return;
+    if (pinned === el) {
+      clearPin();
+      return;
+    }
+    if (pinned) pinned.classList.remove("active");
+    pinned = el;
+    el.classList.add("active");
+    show(el);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && pinned) clearPin();
+  });
+
+  fetch("https://raw.githubusercontent.com/yontha/yontha.github.io/main/contribs.json")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !Array.isArray(d.weeks) || !d.weeks.length) {
+        sec.hidden = true;
+        return;
+      }
+      var mfrag = document.createDocumentFragment();
+      var frag = document.createDocumentFragment();
+      var pad = 0;
+      if (d.weeks[0] && d.weeks[0][0]) {
+        pad = new Date(d.weeks[0][0][0] + "T00:00:00Z").getUTCDay();
+        for (var p = 0; p < pad; p++) {
+          var sp = document.createElement("i");
+          sp.className = "pad";
+          frag.appendChild(sp);
         }
       }
-      w.forEach(function (day) {
-        var el = document.createElement("i");
-        el.dataset.l = day[2];
-        el.title = day[0] + ": " + (day[1] ? day[1] + " katkı" : "katkı yok");
-        frag.appendChild(el);
+      var totalCells = pad;
+      d.weeks.forEach(function (w) { totalCells += w.length; });
+      var cols = Math.ceil(totalCells / 7);
+      months.style.setProperty("--cols", cols);
+      grid.style.setProperty("--cols", cols);
+
+      var lastMonth = -1, lastCol = -4;
+      d.weeks.forEach(function (w, wi) {
+        var firstDay = w[0] && w[0][0];
+        if (firstDay) {
+          var m = parseInt(firstDay.slice(5, 7), 10) - 1;
+          var nextDay = d.weeks[wi + 1] && d.weeks[wi + 1][0] && d.weeks[wi + 1][0][0];
+          var nextM = nextDay ? parseInt(nextDay.slice(5, 7), 10) - 1 : m;
+          if (m !== lastMonth && wi - lastCol >= 3 && cols - wi >= 3 && !(wi === 0 && nextM !== m)) {
+            var ml = document.createElement("span");
+            ml.style.gridColumn = String(wi + 1);
+            ml.textContent = MONTHS[m];
+            mfrag.appendChild(ml);
+            lastMonth = m;
+            lastCol = wi;
+          }
+        }
+        w.forEach(function (day) {
+          var el = document.createElement("i");
+          el.dataset.l = day[2];
+          el.dataset.d = day[0];
+          el.dataset.c = day[1];
+          el.title = fmt(day[0], day[1]);
+          frag.appendChild(el);
+        });
       });
+      months.appendChild(mfrag);
+      grid.appendChild(frag);
+      totalText = "Son bir yılda " + d.total + " katkı";
+      show(null);
+      var wrap = document.getElementById("gh-wrap");
+      wrap.scrollLeft = wrap.scrollWidth;
+    })
+    .catch(function () {
+      sec.hidden = true;
     });
-    months.appendChild(mfrag);
-    grid.appendChild(frag);
-    document.getElementById("gh-total").textContent = "Son bir yılda " + d.total + " katkı";
-    document.getElementById("gh-sec").hidden = false;
-    var wrap = document.getElementById("gh-wrap");
-    wrap.scrollLeft = wrap.scrollWidth;
-  })
-  .catch(function () {});
+})();
+
 (function(){
   var h=document.querySelector("h1");
   if(!h)return;
