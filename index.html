@@ -111,9 +111,6 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/icon1.png">
 <style id="yontha-extra-css">
-#latest-post{margin:20px 0 0;font-size:.95rem;color:var(--soft)}
-#latest-post a{color:var(--ink)}
-#latest-post .date{color:var(--soft);font-size:.88rem}
 .extra-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:.88rem;color:var(--soft);align-items:center}
 .extra-links a{color:var(--soft);text-decoration-color:var(--line)}
 .extra-links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
@@ -190,13 +187,12 @@ footer label:hover,footer label:hover select{color:var(--ink)}
   <p id="eposta"><noscript>yontha [at] proton [dot] me</noscript></p>
   <p class="soft pgp-line">PGP: <a href="/pgp.asc">pgp.asc</a> · <span class="pgp-fp"><code id="pgp-fp">14BA 1D98 96CD 939A 3863 2FC4 C152 D677 C0C4 FA64</code><button type="button" id="copy-pgp" aria-label="PGP parmak izini kopyala" title="Kopyala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></p>
 
-    <p id="latest-post" hidden></p>
   <nav class="extra-links" aria-label="Diğer sayfalar">
     <a href="/degisiklikler/">Değişiklikler</a>
     <span aria-hidden="true">·</span>
     <a href="/defter/">Defter</a>
     <span aria-hidden="true">·</span>
-    <a href="/yontha.asc">PGP (.asc)</a>
+    <a href="/pgp.txt">PGP (.txt)</a>
     <span aria-hidden="true">·</span>
     <a href="/humans.txt">humans.txt</a>
   </nav>
@@ -507,37 +503,6 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
 
   console.log("%cyontha.tr", "font-weight:bold;font-size:14px", "— kaynak kodunu ya da konsolu kurcalamaya mı geldin?");
 
-  fetch("/blog/index.xml").then(function (r) {
-    if (!r.ok) return null;
-    return r.text();
-  }).then(function (xml) {
-    if (!xml) return;
-    var doc = new DOMParser().parseFromString(xml, "text/xml");
-    var item = doc.querySelector("item") || doc.querySelector("entry");
-    if (!item) return;
-    var t = item.querySelector("title");
-    var l = item.querySelector("link");
-    var href = l ? (l.getAttribute("href") || l.textContent || "").trim() : "";
-    var d = item.querySelector("pubDate") || item.querySelector("published") || item.querySelector("updated");
-    if (!t || !href || !/^(\/|https?:\/\/)/.test(href)) return;
-    var box = document.getElementById("latest-post");
-    if (!box) return;
-    box.textContent = "Son yazı: ";
-    var a = document.createElement("a");
-    a.href = href;
-    a.textContent = t.textContent.trim();
-    box.appendChild(a);
-    if (d && d.textContent.trim()) {
-      var dt = new Date(d.textContent.trim());
-      if (!isNaN(dt.getTime())) {
-        var sp = document.createElement("span");
-        sp.className = "date";
-        sp.textContent = " · " + dt.toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" });
-        box.appendChild(sp);
-      }
-    }
-    box.hidden = false;
-  }).catch(function () {});
 })();
 </script>
 </body>
