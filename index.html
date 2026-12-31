@@ -101,8 +101,7 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 .gh-leg{display:inline-flex;align-items:center;gap:3px}
 .gh-leg i{width:11px;height:11px;border-radius:2px;display:inline-block;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
 @media (max-width:620px){.gh-board{min-width:610px}}
-.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .65s cubic-bezier(.4,0,.2,1),color .65s cubic-bezier(.4,0,.2,1),border-color .65s cubic-bezier(.4,0,.2,1),outline-color .65s cubic-bezier(.4,0,.2,1)!important}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after,h2 a.anchor,#copy-pgp,#copy-mail{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}h2 a.anchor,#copy-pgp,#copy-mail{transition:none!important}}
 </style>
 <meta name="theme-color" content="#171a23" id="theme-color">
 <meta property="og:image" content="https://yontha.tr/og.png">
@@ -111,6 +110,8 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/icon1.png">
 <style id="yontha-extra-css">
+h1{position:relative}
+.santa-hat{position:absolute;top:-.32em;left:-.36em;width:.88em;height:auto;pointer-events:none;transform:rotate(-20deg);transform-origin:58% 76%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 .extra-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:.88rem;color:var(--soft);align-items:center}
 .extra-links a{color:var(--soft);text-decoration-color:var(--line)}
 .extra-links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
@@ -118,7 +119,7 @@ footer label:hover,footer label:hover select{color:var(--ink)}
   :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#bbb;--blue:#000}
   body{background:#fff!important;color:#000!important;font-size:12pt}
   main{min-height:auto;padding:0;max-width:none}
-  #heybe,footer,.extra-links,#theme,button{display:none!important}
+  .santa-hat,#heybe,footer,.extra-links,#theme,button{display:none!important}
   a{color:#000!important;text-decoration:underline}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#444}
 }
@@ -126,7 +127,7 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 </head>
 <body>
 <main data-nosnippet>
-  <h1>yontha</h1>
+  <h1><svg class="santa-hat" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f03e3e"/><stop offset="55%" stop-color="#d62828"/><stop offset="100%" stop-color="#9b1c1c"/></linearGradient><linearGradient id="hatFur" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e5e7eb"/></linearGradient></defs><path d="M98 70 C95 40, 83 16, 64 15 C43 13, 20 26, 14 53 L26 56 C29 44, 37 35, 46 36 C41 46, 39 58, 38 70 Z" fill="url(#hatRed)"/><path d="M64 15 C75 23, 83 41, 86 68 L98 70 C95 40, 83 16, 64 15 Z" fill="#000" opacity=".14"/><path d="M46 36 C51 31, 56 28, 62 27 C55 30, 50 34, 46 42 Z" fill="#000" opacity=".16"/><path d="M58 25 C50 24, 36 28, 28 42 C34 32, 46 26, 58 25 Z" fill="#fff" opacity=".2"/><path d="M34 76 C33 68, 40 65, 48 66 C56 64, 64 63, 72 64 C80 63, 88 64, 96 66 C103 67, 106 71, 105 76 C106 82, 100 86, 92 85 C83 87, 74 86, 65 86 C56 87, 46 86, 39 85 C34 83, 33 79, 34 76 Z" fill="url(#hatFur)" stroke="#d1d5db" stroke-width="1"/><circle cx="18" cy="57" r="10" fill="url(#hatFur)" stroke="#d1d5db" stroke-width="1"/></svg>yontha</h1>
 
   <form id="heybe">
     <select id="mode" aria-label="Arama türü">
@@ -448,36 +449,6 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
     .catch(function () {
       sec.hidden = true;
     });
-})();
-
-(function(){
-  var h=document.querySelector("h1");
-  if(!h)return;
-  var r=document.documentElement,c=0,t,f,ls=0;
-  function go(v){
-    clearTimeout(f);
-    r.classList.add("theme-fade");
-    void r.offsetWidth;
-    r.dataset.theme=v;
-    var s=document.getElementById("theme");
-    if(s)s.value=v;
-    try{localStorage.setItem("yontha-theme",v)}catch(e){}
-    f=setTimeout(function(){r.classList.remove("theme-fade")},700);
-  }
-  h.addEventListener("click",function(){
-    var n=Date.now();
-    if(n-ls<500)return;
-    clearTimeout(t);
-    c++;
-    var w=r.dataset.theme==="light";
-    if(c>=(w?2:4)){
-      c=0;
-      ls=n;
-      go(w?"":"light");
-      return;
-    }
-    t=setTimeout(function(){c=0},1200);
-  });
 })();
 </script>
 <script data-goatcounter="https://yontha.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
