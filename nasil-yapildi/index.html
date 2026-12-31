@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Nasıl yapıldı? — yontha</title>
+<meta name="description" content="yontha.tr nasıl yapıldı?">
+<link rel="canonical" href="https://yontha.tr/nasil-yapildi/">
+<link rel="icon" type="image/png" href="/icon1.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("yontha-theme")||""}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8}
+@media (prefers-color-scheme:dark){:root{--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8}
+:root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--blue:#cba6f7}
+:root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--blue:#ebbcba}
+:root[data-theme=amber]{color-scheme:dark;--bg:#1a1408;--ink:#ffe7b3;--soft:#c7a96b;--line:#4a3b17;--blue:#ffb000}
+:root[data-theme=karanlik]{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:820px;min-height:100vh;margin:0 auto;padding:64px 22px 48px;display:flex;flex-direction:column}
+h1{margin:0 0 18px;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.04em}
+p{margin:0 0 24px;max-width:62ch}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+dl{margin:0 0 32px;display:grid;grid-template-columns:160px 1fr;gap:12px 24px;border-top:1px solid var(--line);padding-top:24px}
+dt{font-weight:600;color:var(--soft)}
+dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:14px}}
+.links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0;align-items:center}
+.links span{color:var(--soft)}
+footer{margin-top:auto;padding-top:72px;font-size:.9rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer select{font:inherit;background:var(--bg);border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
+footer select:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Nasıl yapıldı?</h1>
+  <p>Bu site sade, hızlı ve gereksiz yükten uzak dursun diye olabildiğince az parçayla kuruldu.</p>
+
+  <dl>
+    <dt>Ana site</dt>
+    <dd>Çatı (framework) yok; düz HTML, CSS ve birkaç satır JavaScript.</dd>
+
+    <dt>Blog</dt>
+    <dd><a href="https://gohugo.io/">Hugo</a> ile statik üretiliyor (<a href="/blog/">/blog/</a>). Yazılar Neovim’de yazılıp ufak bir Bash betiğiyle yayınlanıyor.</dd>
+
+    <dt>Barındırma</dt>
+    <dd><a href="https://pages.github.com/">GitHub Pages</a> üzerinde, <code>yontha.tr</code> alan adıyla yayında.</dd>
+
+    <dt>Görünüm</dt>
+    <dd>Yazı tipi Google Fonts üzerinden Bricolage Grotesque. 6 tema ve seçim yalnızca tarayıcında (<code>localStorage</code>) saklanıyor.</dd>
+
+    <dt>İstatistik</dt>
+    <dd>Çerezsiz, hafif ziyaret sayımı için <a href="https://www.goatcounter.com/">GoatCounter</a>.</dd>
+
+    <dt>Kaynak &amp; gizlilik</dt>
+    <dd>Reklam, çerez uyarısı ve izleyici yok. Kodlar <a href="https://github.com/yontha">GitHub</a>’da açık.</dd>
+  </dl>
+
+  <nav class="links" aria-label="Sayfa bağlantıları">
+    <a href="/">← Ana sayfa</a>
+    <span aria-hidden="true">·</span>
+    <a href="/blog/">Blog</a>
+    <span aria-hidden="true">·</span>
+    <a href="/heybe/">Heybe</a>
+  </nav>
+
+  <footer>
+    <span>yontha · 2026</span>
+    <label>Tema
+      <select id="theme">
+        <option value="">Otomatik</option>
+        <option value="light">Açık</option>
+        <option value="catppuccin">Catppuccin</option>
+        <option value="rose">Rosé</option>
+        <option value="amber">Amber</option>
+        <option value="karanlik">Karanlık</option>
+      </select>
+    </label>
+  </footer>
+</main>
+<script>
+var theme = document.getElementById("theme");
+theme.value = document.documentElement.dataset.theme || "";
+if (theme.selectedIndex < 0) theme.value = "";
+theme.addEventListener("change", function () {
+  document.documentElement.dataset.theme = theme.value;
+  try { localStorage.setItem("yontha-theme", theme.value); } catch (e) {}
+});
+</script>
+</body>
+</html>
