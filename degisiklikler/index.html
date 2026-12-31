@@ -111,5 +111,38 @@ theme.addEventListener("change", function () {
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor); } catch (e) {}
 console.log("%cyontha.tr", "font-weight:bold;font-size:14px", "— kaynak kodunu ya da konsolu kurcalamaya mı geldin?");
 </script>
+<script id="yontha-commits-js">
+(function () {
+  var dl = document.querySelector("dl");
+  if (!dl) return;
+  fetch("https://api.github.com/repos/yontha/yontha.github.io/commits?per_page=10")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var frag = document.createDocumentFragment();
+      list.forEach(function (item) {
+        if (!item || !item.commit) return;
+        var rawDate = (item.commit.author && item.commit.author.date) || "";
+        var date = rawDate ? rawDate.slice(0, 10) : "";
+        var msg = (item.commit.message || "").split("\n")[0].trim();
+        if (!msg) return;
+        var dt = document.createElement("dt");
+        dt.textContent = date;
+        var dd = document.createElement("dd");
+        var a = document.createElement("a");
+        a.href = item.html_url || "#";
+        a.textContent = msg;
+        dd.appendChild(a);
+        frag.appendChild(dt);
+        frag.appendChild(dd);
+      });
+      if (frag.childNodes.length) {
+        dl.innerHTML = "";
+        dl.appendChild(frag);
+      }
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
