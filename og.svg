@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0d0f14"/>
+  <rect x="40" y="40" width="1120" height="550" rx="16" fill="none" stroke="#262b38" stroke-width="2"/>
+  <circle cx="600" cy="245" r="46" fill="none" stroke="#a5abbd" stroke-width="14"/>
+  <text x="600" y="365" text-anchor="middle" fill="#eef0f6"
+        font-family="Bricolage Grotesque, Noto Sans, DejaVu Sans, sans-serif"
+        font-size="96" font-weight="800" letter-spacing="-3">yontha</text>
+  <text x="600" y="425" text-anchor="middle" fill="#8b92a5"
+        font-family="Bricolage Grotesque, Noto Sans, DejaVu Sans, sans-serif"
+        font-size="32" font-weight="400">yontha.tr</text>
+</svg>

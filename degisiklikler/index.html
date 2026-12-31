@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#171a23" id="theme-color">
+<title>Değişiklikler — yontha</title>
+<meta name="description" content="yontha.tr site günlüğü ve değişiklikler">
+<link rel="canonical" href="https://yontha.tr/degisiklikler/">
+<meta property="og:title" content="Değişiklikler — yontha">
+<meta property="og:description" content="yontha.tr site günlüğü ve değişiklikler">
+<meta property="og:url" content="https://yontha.tr/degisiklikler/">
+<meta property="og:image" content="https://yontha.tr/og.png">
+<link rel="icon" type="image/png" href="/icon1.png">
+<link rel="apple-touch-icon" href="/icon1.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("yontha-theme")||""}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8}
+@media (prefers-color-scheme:dark){:root{--bg:#171a23;--ink:#eef0f6;--soft:#a5abbd;--line:#343949;--blue:#93a2ff}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14171f;--soft:#596072;--line:#d9dde7;--blue:#2438d8}
+:root[data-theme=catppuccin]{color-scheme:dark;--bg:#1e1e2e;--ink:#cdd6f4;--soft:#a6adc8;--line:#45475a;--blue:#cba6f7}
+:root[data-theme=rose]{color-scheme:dark;--bg:#191724;--ink:#e0def4;--soft:#908caa;--line:#403d52;--blue:#ebbcba}
+:root[data-theme=amber]{color-scheme:dark;--bg:#1a1408;--ink:#ffe7b3;--soft:#c7a96b;--line:#4a3b17;--blue:#ffb000}
+:root[data-theme=karanlik]{color-scheme:dark;--bg:#000;--ink:#eee;--soft:#999;--line:#2a2a2a;--blue:#93a2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:820px;min-height:100vh;margin:0 auto;padding:64px 22px 48px;display:flex;flex-direction:column}
+h1{margin:0 0 18px;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.04em}
+p{margin:0 0 24px;max-width:62ch}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+dl{margin:0 0 32px;display:grid;grid-template-columns:128px 1fr;gap:14px 22px;border-top:1px solid var(--line);padding-top:24px}
+dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;color:var(--soft);padding-top:2px}
+dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:14px}}
+.links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0;align-items:center}
+.links span{color:var(--soft)}
+footer{margin-top:auto;padding-top:72px;font-size:.9rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer select{font:inherit;background:var(--bg);border:0;border-radius:4px;padding:2px 4px;color:var(--soft);cursor:pointer}
+footer select:hover{color:var(--ink)}
+@media print{
+  :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#bbb;--blue:#000}
+  body{background:#fff;color:#000;font-size:12pt}
+  main{min-height:auto;padding:0;max-width:none}
+  footer,.links{display:none}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Değişiklikler</h1>
+  <p>Sitede yaptığım ufak güncellemelerin kısa günlüğü.</p>
+
+  <dl>
+    <dt>2026-12-31</dt>
+    <dd><code>og:image</code>, dinamik <code>theme-color</code>, <code>apple-touch-icon</code>, yazdırma stili, <code>humans.txt</code>, <code>/yontha.asc</code>, <a href="/defter/">/defter/</a> ve ana sayfada son yazı satırı eklendi.</dd>
+
+    <dt>2026-12-31</dt>
+    <dd>Arama özeti metni, <code>/icon1.png</code> kök yolu, özel <code>404.html</code> ve <a href="/nasil-yapildi/">/nasil-yapildi/</a> sayfası düzenlendi.</dd>
+
+    <dt>2026-12</dt>
+    <dd><code>yontha.tr</code> alan adı, Hugo blog, <code>heybe</code> ve e-posta kopyalama özelliği yayına alındı.</dd>
+  </dl>
+
+  <nav class="links" aria-label="Sayfa bağlantıları">
+    <a href="/">← Ana sayfa</a>
+  </nav>
+
+  <footer>
+    <span>yontha · 2026</span>
+    <label>Tema
+      <select id="theme">
+        <option value="">Otomatik</option>
+        <option value="light">Açık</option>
+        <option value="catppuccin">Catppuccin</option>
+        <option value="rose">Rosé</option>
+        <option value="amber">Amber</option>
+        <option value="karanlik">Karanlık</option>
+      </select>
+    </label>
+  </footer>
+</main>
+<script>
+var THEME_BG = {
+  "": function () { return matchMedia("(prefers-color-scheme: dark)").matches ? "#171a23" : "#ffffff"; },
+  light: function () { return "#ffffff"; },
+  catppuccin: function () { return "#1e1e2e"; },
+  rose: function () { return "#191724"; },
+  amber: function () { return "#1a1408"; },
+  karanlik: function () { return "#000000"; }
+};
+function syncThemeColor() {
+  var m = document.getElementById("theme-color");
+  var k = document.documentElement.dataset.theme || "";
+  if (m) m.content = (THEME_BG[k] || THEME_BG[""])();
+}
+var theme = document.getElementById("theme");
+theme.value = document.documentElement.dataset.theme || "";
+if (theme.selectedIndex < 0) theme.value = "";
+syncThemeColor();
+theme.addEventListener("change", function () {
+  document.documentElement.dataset.theme = theme.value;
+  try { localStorage.setItem("yontha-theme", theme.value); } catch (e) {}
+  syncThemeColor();
+});
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor); } catch (e) {}
+console.log("%cyontha.tr", "font-weight:bold;font-size:14px", "— kaynak kodunu ya da konsolu kurcalamaya mı geldin?");
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* KIM */
+Site: yontha
+Web: https://yontha.tr
+GitHub: https://github.com/yontha
+Konum: Turkiye
+
+/* SITE */
+Yapi: Duz HTML, CSS, minimal JavaScript
+Blog: Hugo (statik)
+Barindirma: GitHub Pages
+Yazi tipi: Bricolage Grotesque
+Istatistik: GoatCounter (cerezsiz)
+Son guncelleme: 2026-12-31
