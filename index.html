@@ -124,8 +124,15 @@ h1{position:relative}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#444}
 }
 </style>
+<style id="yontha-snow-css">
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#snow{display:none!important}}
+@media print{#snow{display:none!important}}
+</style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <main data-nosnippet>
   <h1><svg class="santa-hat" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f03e3e"/><stop offset="55%" stop-color="#d62828"/><stop offset="100%" stop-color="#9b1c1c"/></linearGradient><linearGradient id="hatFur" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e5e7eb"/></linearGradient></defs><path d="M98 70 C95 40, 83 16, 64 15 C43 13, 20 26, 14 53 L26 56 C29 44, 37 35, 46 36 C41 46, 39 58, 38 70 Z" fill="url(#hatRed)"/><path d="M64 15 C75 23, 83 41, 86 68 L98 70 C95 40, 83 16, 64 15 Z" fill="#000" opacity=".14"/><path d="M46 36 C51 31, 56 28, 62 27 C55 30, 50 34, 46 42 Z" fill="#000" opacity=".16"/><path d="M58 25 C50 24, 36 28, 28 42 C34 32, 46 26, 58 25 Z" fill="#fff" opacity=".2"/><path d="M34 76 C33 68, 40 65, 48 66 C56 64, 64 63, 72 64 C80 63, 88 64, 96 66 C103 67, 106 71, 105 76 C106 82, 100 86, 92 85 C83 87, 74 86, 65 86 C56 87, 46 86, 39 85 C34 83, 33 79, 34 76 Z" fill="url(#hatFur)" stroke="#d1d5db" stroke-width="1"/><circle cx="18" cy="57" r="10" fill="url(#hatFur)" stroke="#d1d5db" stroke-width="1"/></svg>yontha</h1>
 
@@ -474,6 +481,87 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
 
   console.log("%cyontha.tr", "font-weight:bold;font-size:14px", "— kaynak kodunu ya da konsolu kurcalamaya mı geldin?");
 
+})();
+</script>
+<script id="yontha-snow-js">
+(function () {
+  var c = document.getElementById("snow");
+  if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = c.getContext("2d");
+  if (!ctx) return;
+
+  var w, h, dpr, flakes = [], raf = 0;
+  var color = "#eef0f6", alphaScale = 0.72;
+
+  function syncColor() {
+    if (document.documentElement.dataset.theme === "light") {
+      color = "#9aa8c7";
+      alphaScale = 0.55;
+    } else {
+      color = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#eef0f6";
+      alphaScale = 0.72;
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    c.width = w * dpr;
+    c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function make(randomY) {
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -6,
+      r: 0.9 + Math.random() * 1.8,
+      vy: 0.3 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.25,
+      a: 0.18 + Math.random() * 0.36,
+      p: Math.random() * Math.PI * 2
+    };
+  }
+
+  function draw() {
+    if (document.hidden) { raf = 0; return; }
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = color;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.p += 0.01;
+      f.x += f.vx + Math.sin(f.p) * 0.22;
+      f.y += f.vy;
+      if (f.y > h + 6) { flakes[i] = make(false); continue; }
+      if (f.x < -6) f.x = w + 6;
+      else if (f.x > w + 6) f.x = -6;
+      ctx.globalAlpha = f.a * alphaScale;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  syncColor();
+  var count = w < 600 ? 22 : 38;
+  for (var i = 0; i < count; i++) flakes.push(make(true));
+  if (!document.hidden) raf = requestAnimationFrame(draw);
+
+  addEventListener("resize", function () {
+    resize();
+    var target = w < 600 ? 22 : 38;
+    while (flakes.length < target) flakes.push(make(true));
+    if (flakes.length > target) flakes.length = target;
+  });
+  var sel = document.getElementById("theme");
+  if (sel) sel.addEventListener("change", syncColor);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf) raf = requestAnimationFrame(draw);
+  });
 })();
 </script>
 </body>
