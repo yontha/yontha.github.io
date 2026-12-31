@@ -1,0 +1,5 @@
+Contact: mailto:yontha@proton.me
+Encryption: https://yontha.tr/pgp.txt
+Canonical: https://yontha.tr/.well-known/security.txt
+Preferred-Languages: tr, en
+Expires: 2028-01-01T00:00:00.000Z
