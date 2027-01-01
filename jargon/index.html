@@ -73,6 +73,46 @@ footer{margin-top:48px;font-size:.9rem;color:var(--soft)}
       <dd>Çekirdeğin donanım ve aygıt bilgilerini (pil, ekran parlaklığı, ağ kartları) dışarı açtığı sanal dosya sistemi.</dd>
     </div>
     <div class="item">
+      <dt>cron</dt>
+      <dd>Belirlenen saat veya aralıklarla (dakika, gün, hafta gibi) komutları otomatik çalıştıran zamanlayıcı servisi. Zamanlama tablosuna <code>crontab</code> denir.</dd>
+    </div>
+    <div class="item">
+      <dt>epoll</dt>
+      <dd>Linux çekirdeğinin aynı anda binlerce ağ bağlantısını veya dosyayı tek bir süreçte, CPU'yu yormadan izlemesini sağlayan olay tabanlı I/O mekanizması.</dd>
+    </div>
+    <div class="item">
+      <dt>file descriptor (fd)</dt>
+      <dd>Bir sürecin açık tuttuğu dosya, soket veya boru (pipe) için çekirdeğin verdiği tam sayı kimliği. Her süreçte <code>0</code> girdi, <code>1</code> çıktı, <code>2</code> hata akışıdır.</dd>
+    </div>
+    <div class="item">
+      <dt>fork</dt>
+      <dd>Çalışan bir sürecin kendisinin birebir kopyasını (alt süreç / child) oluşturduğu sistem çağrısı. Komut çalıştırmanın en temel adımlarından biridir.</dd>
+    </div>
+    <div class="item">
+      <dt>kernel space / user space</dt>
+      <dd>Çekirdeğin donanıma tam yetkiyle eriştiği korumalı bellek alanı (kernel space) ile normal programların çalıştığı kısıtlı alan (user space) arasındaki ayrım.</dd>
+    </div>
+    <div class="item">
+      <dt>pipe (|)</dt>
+      <dd>Bir komutun standart çıktısını (<code>stdout</code>) diskte dosya oluşturmadan doğrudan başka bir komutun girdisine (<code>stdin</code>) aktaran bellek içi kanal.</dd>
+    </div>
+    <div class="item">
+      <dt>runit</dt>
+      <dd><code>systemd</code>'ye alternatif, çok hafif ve sade bir init / servis yöneticisi. Void Linux'ta servisleri klasör ve sembolik bağlarla (symlink) yönetir.</dd>
+    </div>
+    <div class="item">
+      <dt>shebang (#!)</dt>
+      <dd>Betik dosyalarının en başına yazılan ve dosyanın hangi yorumlayıcıyla (örneğin <code>#!/bin/sh</code> veya <code>#!/usr/bin/env python3</code>) çalıştırılacağını belirten satır.</dd>
+    </div>
+    <div class="item">
+      <dt>symlink</dt>
+      <dd>Sembolik bağ. Başka bir dosya veya klasörün yolunu gösteren kısayol; asıl dosya silinirse kırık (dangling) bağlantı hâline gelir.</dd>
+    </div>
+    <div class="item">
+      <dt>syscall</dt>
+      <dd>Kullanıcı alanındaki bir programın dosya okuma, bellek ayırma veya ağ açma gibi işlemler için çekirdekten yardım istediği arayüz.</dd>
+    </div>
+    <div class="item">
       <dt>TTY</dt>
       <dd>Adı eski telgraf terminallerinden (teletypewriter) gelir. Sistemle doğrudan konuşulan metin tabanlı konsol arayüzü.</dd>
     </div>
