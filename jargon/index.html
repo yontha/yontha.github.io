@@ -89,8 +89,19 @@ footer{margin-top:48px;font-size:.9rem;color:var(--soft)}
 
 <script>
 var filter = document.getElementById("filter");
-var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+var list = document.getElementById("list");
+var items = Array.prototype.slice.call(list.querySelectorAll(".item"));
 var empty = document.getElementById("empty");
+
+items.sort(function (a, b) {
+  var ta = a.querySelector("dt").textContent.trim();
+  var tb = b.querySelector("dt").textContent.trim();
+  return ta.localeCompare(tb, "tr", { sensitivity: "base" });
+});
+items.forEach(function (el) {
+  list.appendChild(el);
+});
+
 filter.addEventListener("input", function () {
   var q = filter.value.trim().toLowerCase();
   var shown = 0;
