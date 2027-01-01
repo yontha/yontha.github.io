@@ -109,15 +109,13 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 #gh-info:empty::before{content:"\00a0"}
 .gh-leg{display:inline-flex;align-items:center;gap:3px}
 .gh-leg i{width:11px;height:11px;border-radius:2px;display:inline-block;background:color-mix(in srgb,var(--line) 55%,var(--bg))}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
 @media (max-width:620px){.gh-board{min-width:610px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#snow{display:none!important}h2 a.anchor,#copy-pgp,#copy-mail{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}h2 a.anchor,#copy-pgp,#copy-mail{transition:none!important}}
 @media print{
   :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#bbb;--blue:#000}
   body{background:#fff!important;color:#000!important;font-size:12pt}
   main{min-height:auto;padding:0;max-width:none}
-  #snow,#heybe,footer,.extra-links,#theme,button{display:none!important}
   a{color:#000!important;text-decoration:underline}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#444}
 }
@@ -125,7 +123,6 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 <meta name="referrer" content="no-referrer">
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
 <main data-nosnippet>
   <h1>yontha</h1>
 
@@ -457,87 +454,6 @@ document.getElementById("heybe").addEventListener("submit", function (e) {
     .catch(function () {
       sec.hidden = true;
     });
-})();
-
-/* Hafif kar yağışı */
-(function () {
-  var c = document.getElementById("snow");
-  if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var ctx = c.getContext("2d");
-  if (!ctx) return;
-
-  var w, h, dpr, flakes = [], raf = 0;
-  var color = "#eef0f6", alphaScale = 0.72;
-
-  function syncColor() {
-    if (document.documentElement.dataset.theme === "light") {
-      color = "#9aa8c7";
-      alphaScale = 0.55;
-    } else {
-      color = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#eef0f6";
-      alphaScale = 0.72;
-    }
-  }
-
-  function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = innerWidth;
-    h = innerHeight;
-    c.width = w * dpr;
-    c.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function make(randomY) {
-    return {
-      x: Math.random() * w,
-      y: randomY ? Math.random() * h : -6,
-      r: 0.9 + Math.random() * 1.8,
-      vy: 0.3 + Math.random() * 0.65,
-      vx: (Math.random() - 0.5) * 0.25,
-      a: 0.18 + Math.random() * 0.36,
-      p: Math.random() * Math.PI * 2
-    };
-  }
-
-  function draw() {
-    if (document.hidden) { raf = 0; return; }
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = color;
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.p += 0.01;
-      f.x += f.vx + Math.sin(f.p) * 0.22;
-      f.y += f.vy;
-      if (f.y > h + 6) { flakes[i] = make(false); continue; }
-      if (f.x < -6) f.x = w + 6;
-      else if (f.x > w + 6) f.x = -6;
-      ctx.globalAlpha = f.a * alphaScale;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    raf = requestAnimationFrame(draw);
-  }
-
-  resize();
-  syncColor();
-  var count = w < 600 ? 22 : 38;
-  for (var i = 0; i < count; i++) flakes.push(make(true));
-  if (!document.hidden) raf = requestAnimationFrame(draw);
-
-  addEventListener("resize", function () {
-    resize();
-    var target = w < 600 ? 22 : 38;
-    while (flakes.length < target) flakes.push(make(true));
-    if (flakes.length > target) flakes.length = target;
-  });
-  var sel = document.getElementById("theme");
-  if (sel) sel.addEventListener("change", syncColor);
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-    else if (!raf) raf = requestAnimationFrame(draw);
-  });
 })();
 
 console.log("%cyontha.tr", "font-weight:bold;font-size:14px", "— kaynak kodunu ya da konsolu kurcalamaya mı geldin?");
