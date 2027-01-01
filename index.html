@@ -49,7 +49,6 @@ html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line) var
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
 main{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:64px 22px 48px}
 h1{position:relative;width:fit-content;margin:0 0 28px;font-size:clamp(4rem,19vw,8rem);line-height:.95;font-weight:800;letter-spacing:-.05em;color:var(--blue);-webkit-user-select:none;user-select:none}
-.santa-hat{position:absolute;top:-.32em;left:-.36em;width:.88em;height:auto;pointer-events:none;transform:rotate(-20deg);transform-origin:58% 76%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 h2{margin:64px 0 12px;font-size:1.35rem;font-weight:600;scroll-margin-top:24px}
 h2 a.anchor{margin-left:.35em;color:var(--soft);font-weight:400;text-decoration:none;opacity:0;transition:opacity .15s}
 h2:hover a.anchor,h2:focus-within a.anchor{opacity:1}
@@ -118,7 +117,7 @@ footer label:hover,footer label:hover select{color:var(--ink)}
   :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#bbb;--blue:#000}
   body{background:#fff!important;color:#000!important;font-size:12pt}
   main{min-height:auto;padding:0;max-width:none}
-  #snow,.santa-hat,#heybe,footer,.extra-links,#theme,button{display:none!important}
+  #snow,#heybe,footer,.extra-links,#theme,button{display:none!important}
   a{color:#000!important;text-decoration:underline}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#444}
 }
@@ -128,7 +127,7 @@ footer label:hover,footer label:hover select{color:var(--ink)}
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <main data-nosnippet>
-  <h1><svg class="santa-hat" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f03e3e"/><stop offset="55%" stop-color="#d62828"/><stop offset="100%" stop-color="#9b1c1c"/></linearGradient><linearGradient id="hatFur" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e5e7eb"/></linearGradient></defs><path d="M98 70 C95 40, 83 16, 64 15 C43 13, 20 26, 14 53 L26 56 C29 44, 37 35, 46 36 C41 46, 39 58, 38 70 Z" fill="url(#hatRed)"/><path d="M64 15 C75 23, 83 41, 86 68 L98 70 C95 40, 83 16, 64 15 Z" fill="#000" opacity=".14"/><path d="M46 36 C51 31, 56 28, 62 27 C55 30, 50 34, 46 42 Z" fill="#000" opacity=".16"/><path d="M58 25 C50 24, 36 28, 28 42 C34 32, 46 26, 58 25 Z" fill="#fff" opacity=".2"/><path d="M34 76 C33 68, 40 65, 48 66 C56 64, 64 63, 72 64 C80 63, 88 64, 96 66 C103 67, 106 71, 105 76 C106 82, 100 86, 92 85 C83 87, 74 86, 65 86 C56 87, 46 86, 39 85 C34 83, 33 79, 34 76 Z" fill="url(#hatFur)" stroke="#d1d5db" stroke-width="1"/><circle cx="18" cy="57" r="10" fill="url(#hatFur)" stroke="#d1d5db" stroke-width="1"/></svg>yontha</h1>
+  <h1>yontha</h1>
 
   <form id="heybe">
     <select id="mode" aria-label="Arama türü">
@@ -198,7 +197,7 @@ footer label:hover,footer label:hover select{color:var(--ink)}
     <span aria-hidden="true">·</span>
     <a href="/pgp.txt">PGP (.txt)</a>
     <span aria-hidden="true">·</span>
-    <a href="/humans.txt">humans.txt</a>
+    <a href="/nasil-yapildi/">Nasıl yapıldı?</a>
   </nav>
 
   <footer>
