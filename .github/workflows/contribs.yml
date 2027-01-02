@@ -87,4 +87,5 @@ jobs:
             exit 0
           fi
           git commit -m "katki verisi guncelle"
+          git pull --rebase
           git push
